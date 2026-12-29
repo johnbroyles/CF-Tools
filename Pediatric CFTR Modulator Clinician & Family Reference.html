@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CF Modulators" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Pediatric CFTR Modulator Clinician &amp; Family Reference</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 32h24M32 20v24' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='3.5' opacity='0.55'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f766e'/%3E%3Cpath d='M56 90h68M90 56v68' stroke='%23ffffff' stroke-width='16' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%23ffffff' stroke-width='10' opacity='0.5'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f3f6f8;
+      color: #0f172a;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #0f766e; color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px; font-weight: 700; margin: 0; line-height: 1.25; color: #0f172a;
+    }
+    .brand-sub { font-size: 11.5px; color: #64748b; margin: 0; }
+    .offline-pill {
+      display: inline-flex; align-items: center;
+      font-size: 10px; font-weight: 700;
+      color: #115e59; background: #ccfbf1; border: 1px solid #99f6e4;
+      padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+
+    .tab-group {
+      display: flex; flex-wrap: wrap; gap: 2px;
+      background: #f1f5f9; padding: 3px; border-radius: 9px; border: 1px solid #e2e8f0;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: #475569;
+      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: #0f172a; }
+    .tab-btn.active {
+      background: #ffffff; color: #0f766e;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Container & Layout */
+    .container { max-width: 1180px; margin: 0 auto; padding: 18px 16px 36px; }
+    .stack > * + * { margin-top: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .card-pad { padding: 16px 18px; }
+
+    .main-grid {
+      display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start;
+    }
+    @media (min-width: 960px) {
+      .main-grid { grid-template-columns: 4.5fr 7.5fr; }
+      .header-inner, .container { padding-left: 24px; padding-right: 24px; }
+      .brand-title { font-size: 18px; }
+    }
+
+    /* Inputs */
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0; }
+    .field-group { margin-bottom: 14px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block; font-size: 11.5px; font-weight: 700; color: #334155;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px;
+    }
+    .field-hint { font-size: 11px; color: #64748b; margin: 5px 0 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 480px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .pill-btn {
+      padding: 8px 8px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      border: 1px solid #e2e8f0; background: #fff; color: #334155;
+      cursor: pointer; text-align: center; transition: all 0.14s ease; font-family: inherit;
+    }
+    .pill-btn:hover { border-color: #0d9488; }
+    .pill-btn.left { text-align: left; padding: 8px 11px; }
+    .pill-btn.active {
+      background: #0f766e; color: #ffffff; border-color: #0f766e;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Quick Modulator Banner */
+    .summary-banner {
+      background: linear-gradient(95deg, #115e59, #0d9488);
+      color: #ffffff; border-radius: 12px; padding: 16px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .banner-kicker {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.85);
+    }
+    .banner-title { font-size: 20px; font-weight: 800; margin: 2px 0 4px; line-height: 1.2; }
+    .banner-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.9); margin: 0; }
+
+    /* Drug Cards */
+    .drug-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .drug-head {
+      padding: 11px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .drug-name { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0; }
+    .drug-generic { font-size: 11.5px; color: #64748b; font-weight: 500; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid;
+      white-space: nowrap;
+    }
+    .badge-teal { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+    .badge-red { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .badge-amber { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .badge-blue { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .badge-slate { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    .drug-body { padding: 14px 16px; display: grid; gap: 12px; }
+    .dose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .dose-box {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 10px 12px;
+    }
+    .dose-box.pm { background: #eff6ff; border-color: #bfdbfe; }
+    .dose-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: #0f766e; margin-bottom: 3px;
+    }
+    .dose-box.pm .dose-label { color: #1d4ed8; }
+    .dose-val { font-size: 13px; font-weight: 700; color: #0f172a; }
+
+    .alert-box {
+      padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.45; border: 1px solid;
+    }
+    .alert-red { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+    .alert-amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+    .alert-info { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+
+    .sig-box {
+      background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 8px;
+      padding: 10px 12px; font-size: 12px; color: #0f172a; line-height: 1.45;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .sig-text { flex: 1; min-width: 200px; }
+    .sig-kicker {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #475569; margin-bottom: 2px;
+    }
+    .stepup-line {
+      font-size: 12px; color: #334155; background: #f8fafc;
+      border-left: 3px solid #0d9488; padding: 8px 11px; border-radius: 0 6px 6px 0;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px;
+    }
+    .t-step {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 11px;
+    }
+    .t-when {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: #0f766e; margin-bottom: 4px;
+    }
+    .t-what { font-size: 12px; color: #0f172a; font-weight: 600; line-height: 1.35; }
+    .t-note { font-size: 11px; color: #64748b; margin-top: 3px; }
+
+    /* Interactive Checklist */
+    .checklist { display: grid; gap: 7px; }
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px;
+      background: #fff; cursor: pointer; font-size: 12.5px; color: #1e293b;
+    }
+    .chk-row input { margin-top: 2px; accent-color: #0f766e; width: 15px; height: 15px; cursor: pointer; }
+    .chk-row.done { background: #f0fdfa; border-color: #99f6e4; color: #475569; text-decoration: line-through; }
+
+    /* Buttons */
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4;
+      border-radius: 7px; padding: 6px 11px; cursor: pointer;
+    }
+    .action-btn:hover { background: #ccfbf1; }
+    .link-btn {
+      background: none; border: none; color: #0f766e; font-size: 12px;
+      font-weight: 600; text-decoration: underline; cursor: pointer; padding: 2px 4px;
+    }
+    .copy-block {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 12px 14px; font-size: 12.5px; color: #334155;
+      white-space: pre-line; line-height: 1.55;
+    }
+
+    /* Matrix */
+    .matrix-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.matrix {
+      width: 100%; border-collapse: collapse; min-width: 760px; font-size: 12px; color: #334155;
+    }
+    table.matrix th {
+      text-align: left; padding: 10px 11px; background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: #475569;
+    }
+    table.matrix td {
+      padding: 11px; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.45;
+    }
+    table.matrix tr:hover td { background: #f8fafc; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #0f172a; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .disclaimer {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px 14px; font-size: 11.5px; color: #475569; line-height: 1.48;
+    }
+    .disclaimer a { color: #0f766e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CFTR Modulator Reference <span class="offline-pill">Offline-Ready</span></h1>
+          <p class="brand-sub">Pediatric Dosing &middot; Step-Ups &middot; Labs &amp; Eye Exams &middot; Family Handout</p>
+        </div>
+      </div>
+
+      <nav class="tab-group" aria-label="View mode">
+        <button type="button" class="tab-btn active" data-tab="clinician">Clinician / RN View</button>
+        <button type="button" class="tab-btn" data-tab="family">Family Handout</button>
+        <button type="button" class="tab-btn" data-tab="matrix">All-5 Matrix</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <div id="layout-with-inputs" class="main-grid">
+      <!-- LEFT: Patient Inputs -->
+      <aside class="card card-pad">
+        <div class="panel-header">
+          <h2 class="panel-title">Patient Profile (No PHI)</h2>
+          <button type="button" id="btn-reset" class="link-btn">Reset</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Age Group</label>
+          <div class="grid-4" id="group-age">
+            <button type="button" class="pill-btn" data-field="age" data-value="1-2m">1–&lt;2 mo</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="2-4m">2–&lt;4 mo</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="4-6m">4–&lt;6 mo</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="6-12m">6–&lt;12 mo</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="1y">1 yr</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="2-5y">2–5 yrs</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="6-11y">6–11 yrs</button>
+            <button type="button" class="pill-btn" data-field="age" data-value="12+">&ge;12 yrs</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Weight Bracket</label>
+          <div id="group-weight" class="grid-2"></div>
+          <p class="field-hint">Updates automatically to match FDA pediatric cutoffs for this age.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Genotype Category</label>
+          <div class="grid-1" style="display:grid;gap:6px;">
+            <button type="button" class="pill-btn left" data-field="genotype" data-value="f508hom">F508del homozygous (F508del / F508del)</button>
+            <button type="button" class="pill-btn left" data-field="genotype" data-value="f508het">F508del + other CFTR mutation</button>
+            <button type="button" class="pill-btn left" data-field="genotype" data-value="nonf508">Non-F508del (triple/dual-responsive)*</button>
+            <button type="button" class="pill-btn left" data-field="genotype" data-value="gating">Ivacaftor-responsive gating / R117H*</button>
+          </div>
+          <p class="field-hint">*Verify rare variants via FDA label or <a href="https://cftr2.org" target="_blank" rel="noopener" style="color:#0f766e;">CFTR2.org</a>.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Hepatic Impairment (Child-Pugh)</label>
+          <div class="grid-2">
+            <button type="button" class="pill-btn" data-field="hepatic" data-value="none">None / Normal</button>
+            <button type="button" class="pill-btn" data-field="hepatic" data-value="A">Class A (Mild)</button>
+            <button type="button" class="pill-btn" data-field="hepatic" data-value="B">Class B (Mod)</button>
+            <button type="button" class="pill-btn" data-field="hepatic" data-value="C">Class C (Severe)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Concomitant CYP3A Inhibitor</label>
+          <div class="grid-1" style="display:grid;gap:6px;">
+            <button type="button" class="pill-btn left" data-field="cyp" data-value="none">None</button>
+            <button type="button" class="pill-btn left" data-field="cyp" data-value="mod">Moderate (e.g., fluconazole, erythromycin, verapamil)</button>
+            <button type="button" class="pill-btn left" data-field="cyp" data-value="strong">Strong (e.g., itraconazole, voriconazole, clarithromycin)</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Active View Content -->
+      <section class="stack">
+        <div class="summary-banner">
+          <div class="banner-kicker" id="banner-kicker">Eligible Modulators &middot; Clinician View</div>
+          <div class="banner-title" id="banner-title">Loading...</div>
+          <p class="banner-sub" id="banner-sub"></p>
+        </div>
+
+        <!-- TAB 1: CLINICIAN / RN COORDINATOR -->
+        <div id="panel-clinician" class="stack">
+          <div id="drug-cards" class="stack"></div>
+
+          <div class="card card-pad stack">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h3 class="panel-title">Start-of-Therapy Coordinator Checklist</h3>
+                <p class="brand-sub">Tap items as completed (resets when page closes).</p>
+              </div>
+              <button type="button" id="btn-copy-rn" class="action-btn">Copy Orders / Recall Note</button>
+            </div>
+            <div id="rn-checklist" class="checklist"></div>
+          </div>
+
+          <div class="card card-pad stack">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h3 class="panel-title">Specialty Pharmacy by Insurance</h3>
+                <p class="brand-sub">Placeholder list &mdash; swap in your clinic&rsquo;s real payer/pharmacy routing once ready.</p>
+              </div>
+              <span class="badge badge-amber">Ready for Clinic List</span>
+            </div>
+            <div>
+              <label class="field-label" for="ins-select">Select Insurance Plan</label>
+              <select id="ins-select" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:12.5px;color:#0f172a;background:#fff;font-family:inherit;"></select>
+            </div>
+            <div id="ins-result" class="alert-box alert-info"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3 class="panel-title" style="margin-bottom:8px;">Key 2025–2026 FDA Safety Updates</h3>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px;color:#334155;line-height:1.55;">
+              <li><strong>Boxed Warning (Trikafta &amp; Alyftrek):</strong> Drug-induced liver injury (DILI) and liver failure. Updated LFT schedule is <strong>baseline &rarr; monthly &times; 6 mo &rarr; q3 months &times; 12 mo &rarr; at least annually</strong> (ALT, AST, ALP, bilirubin).</li>
+              <li><strong>Intracranial Hypertension (Trikafta &amp; Alyftrek):</strong> Interrupt therapy and refer urgently for unusual headache or visual disturbances (higher risk if elevated vitamin A).</li>
+              <li><strong>Neuropsychiatric Events (Trikafta &amp; Alyftrek):</strong> Postmarketing reports of anxiety, depression, suicidal thoughts/behavior, and sleep disturbances &mdash; screen at baseline and follow-up.</li>
+              <li><strong>Pediatric Cataracts (All 5 modulators):</strong> Non-congenital lens opacities reported in children/adolescents on ivacaftor-containing regimens; baseline and follow-up eye exams recommended.</li>
+              <li><strong>Strong CYP3A Inducers:</strong> Avoid rifampin, carbamazepine, phenytoin, and St. John&rsquo;s wort (substantially reduce modulator exposure).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: FAMILY HANDOUT -->
+        <div id="panel-family" class="hidden stack">
+          <div class="card card-pad stack">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h3 class="panel-title">Family Monitoring Timeline</h3>
+                <p class="brand-sub" id="family-drug-subtitle"></p>
+              </div>
+              <button type="button" id="btn-copy-family" class="action-btn">Copy for MyChart / AVS</button>
+            </div>
+            <div id="family-timeline" class="timeline"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3 class="panel-title" style="margin-bottom:8px;">Plain-Language Family Summary</h3>
+            <div id="family-copy-block" class="copy-block"></div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Sources &amp; Verification Note:</strong> Dosing and monitoring compiled from FDA Prescribing Information for <strong>Trikafta</strong> (2025 label, <code>212273s015lbl</code>), <strong>Alyftrek</strong> (2024–03/2026 label, <code>218730s003lbl</code>), <strong>Kalydeco</strong> (2025 label, <code>203188s042</code>), <strong>Symdeko</strong> (2025 label, <code>210491s013lbl</code>), and <strong>Orkambi</strong> (2024 label, <code>206038s018</code>). Always confirm exact variant eligibility, insurance formulary requirements, and drug interactions with your CF pharmacist prior to prescribing.
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: ALL-5 COMPARISON MATRIX -->
+    <section id="panel-matrix" class="hidden stack">
+      <div class="card card-pad">
+        <div style="margin-bottom:12px;">
+          <h2 class="panel-title" style="font-size:16px;">All 5 CFTR Modulators Side-by-Side</h2>
+          <p class="brand-sub" style="margin-top:2px;">FDA-labeled minimum age, dosing schedule, hepatic stance, LFT monitoring, and eye exam reminders.</p>
+        </div>
+        <div class="matrix-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th style="width:16%;">Modulator</th>
+                <th style="width:11%;">Min Age</th>
+                <th style="width:19%;">Key Genotype</th>
+                <th style="width:13%;">Frequency</th>
+                <th style="width:23%;">LFT / Lab Monitoring</th>
+                <th style="width:18%;">Eye Exam &amp; Key Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alyftrek</strong><br /><span style="color:#64748b;font-size:11px;">vanzacaftor / tezacaftor / deutivacaftor</span></td>
+                <td><strong>6 yrs+</strong><br />(tablets only)</td>
+                <td>&ge;1 F508del or responsive variant</td>
+                <td><strong>Once daily</strong> w/ fat-containing food</td>
+                <td><strong>Boxed Warning:</strong> ALT, AST, ALP, bilirubin at baseline, <strong>monthly &times; 6 mo</strong>, q3 mo &times; 12 mo, then annually.</td>
+                <td>Baseline &amp; follow-up eye exam (&lt;18 yrs). Watch for IH &amp; neuropsych events. Avoid Child-Pugh B/C.</td>
+              </tr>
+              <tr>
+                <td><strong>Trikafta</strong><br /><span style="color:#64748b;font-size:11px;">elexacaftor / tezacaftor / ivacaftor</span></td>
+                <td><strong>2 yrs+</strong><br />(granules &lt;6; tabs 6+)</td>
+                <td>&ge;1 F508del or responsive variant</td>
+                <td><strong>Twice daily</strong> (q12h) w/ fat-containing food</td>
+                <td><strong>Boxed Warning:</strong> ALT, AST, ALP, bilirubin at baseline, <strong>monthly &times; 6 mo</strong>, q3 mo &times; 12 mo, then annually.</td>
+                <td>Baseline &amp; follow-up eye exam (&lt;18 yrs). Watch for IH &amp; neuropsych events. Avoid Child-Pugh B/C.</td>
+              </tr>
+              <tr>
+                <td><strong>Kalydeco</strong><br /><span style="color:#64748b;font-size:11px;">ivacaftor</span></td>
+                <td><strong>1 mo+</strong><br />(granules &lt;6; tabs 6+)</td>
+                <td>Responsive gating / R117H variants</td>
+                <td><strong>Twice daily</strong> (q12h) w/ fat-containing food</td>
+                <td>ALT, AST, bilirubin at baseline, <strong>q3 mo &times; 1 yr</strong>, then annually.</td>
+                <td>Baseline &amp; follow-up eye exam (&lt;18 yrs). Avoid in 1–&lt;6 mo w/ any hepatic impairment or CYP3A inhibitors.</td>
+              </tr>
+              <tr>
+                <td><strong>Symdeko</strong><br /><span style="color:#64748b;font-size:11px;">tezacaftor / ivacaftor</span></td>
+                <td><strong>6 yrs+</strong><br />(tablets only)</td>
+                <td>F508del/F508del or responsive variant</td>
+                <td><strong>Twice daily</strong> (q12h) w/ fat-containing food</td>
+                <td>ALT, AST, bilirubin at baseline, <strong>q3 mo &times; 1 yr</strong>, then annually.</td>
+                <td>Baseline &amp; follow-up eye exam (&lt;18 yrs). Reduce frequency in Child-Pugh B/C.</td>
+              </tr>
+              <tr>
+                <td><strong>Orkambi</strong><br /><span style="color:#64748b;font-size:11px;">lumacaftor / ivacaftor</span></td>
+                <td><strong>1 yr+</strong><br />(granules 1–5; tabs 6+)</td>
+                <td><strong>F508del / F508del only</strong></td>
+                <td><strong>Twice daily</strong> (q12h) w/ fat-containing food</td>
+                <td>ALT, AST, bilirubin at baseline, <strong>q3 mo &times; 1 yr</strong>, then annually.</td>
+                <td>Baseline &amp; follow-up eye exam (&lt;18 yrs). Strong CYP3A inducer (reduces hormonal contraceptives).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const WEIGHT_OPTIONS = {
+      '1-2m': [{ value: '3+', label: '\u22653 kg' }],
+      '2-4m': [{ value: '3+', label: '\u22653 kg' }],
+      '4-6m': [{ value: '5+', label: '\u22655 kg' }],
+      '6-12m': [
+        { value: '5-7', label: '5 to <7 kg' },
+        { value: '7-14', label: '7 to <14 kg' },
+        { value: '14+', label: '\u226514 kg' }
+      ],
+      '1y': [
+        { value: '7-9', label: '7 to <9 kg' },
+        { value: '9-14', label: '9 to <14 kg' },
+        { value: '14+', label: '\u226514 kg' }
+      ],
+      '2-5y': [
+        { value: '<14', label: '<14 kg (<31 lb)' },
+        { value: '14+', label: '\u226514 kg (\u226531 lb)' }
+      ],
+      '6-11y': [
+        { value: '<30', label: '<30 kg (<66 lb)' },
+        { value: '30-40', label: '30 to <40 kg' },
+        { value: '40+', label: '\u226540 kg (\u226588 lb)' }
+      ],
+      '12+': [{ value: 'any', label: 'Any weight' }]
+    };
+
+    // Edit these entries once you have your clinic's exact payer-to-pharmacy list:
+    const INSURANCE_MAP = [
+      { id: 'pending', plan: 'Select a plan (clinic list pending)...', pharmacy: 'Pending clinic input', note: 'Send your payer → specialty pharmacy list anytime to populate this lookup.' },
+      { id: 'commercial-1', plan: 'Commercial Plan A (placeholder)', pharmacy: 'Check PBM specialty pharmacy', note: 'Confirm preferred specialty pharmacy (e.g., Accredo, CVS Specialty, Optum, AllianceRx, or hospital specialty pharmacy).' },
+      { id: 'medicaid', plan: 'Medicaid / MCO (placeholder)', pharmacy: 'Verify state/MCO network', note: 'Verify prior authorization form & preferred specialty pharmacy for current Medicaid plan.' },
+      { id: 'tricare', plan: 'TRICARE (placeholder)', pharmacy: 'Verify TRICARE specialty network', note: 'Confirm current home-delivery or in-network specialty pharmacy.' }
+    ];
+
+    const state = {
+      tab: 'clinician',
+      age: '6-11y',
+      weight: '<30',
+      genotype: 'f508hom',
+      hepatic: 'none',
+      cyp: 'none',
+      insurance: 'pending',
+      checked: {}
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(msg),
+          () => fallbackCopy(text, msg)
+        );
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); }
+      catch (e) { showToast('Select text to copy'); }
+      document.body.removeChild(ta);
+    }
+
+    function getEligibleDrugs() {
+      const { age, weight, genotype, hepatic, cyp } = state;
+      const drugs = [];
+      const hasF508 = genotype === 'f508hom' || genotype === 'f508het';
+      const tripleOkGeno = hasF508 || genotype === 'nonf508';
+      const gatingOk = genotype === 'gating';
+
+      // 1. ALYFTREK (6 yrs+)
+      if ((age === '6-11y' || age === '12+') && tripleOkGeno) {
+        const isHigh = age === '12+' || weight === '40+';
+        let am = isHigh
+          ? '2 purple oblong tablets ("V10"): vanzacaftor 20 / tezacaftor 100 / deutivacaftor 250 mg once daily'
+          : '3 purple round tablets ("V4"): vanzacaftor 12 / tezacaftor 60 / deutivacaftor 150 mg once daily';
+        let pm = 'None (once-daily regimen — 1 fat-containing meal/snack per day)';
+        let alert = null;
+        if (hepatic === 'C') {
+          alert = { cls: 'alert-red', text: '<strong>Contraindicated / Do Not Use:</strong> Severe hepatic impairment (Child-Pugh Class C).' };
+        } else if (hepatic === 'B') {
+          alert = { cls: 'alert-red', text: '<strong>Not Recommended:</strong> Moderate hepatic impairment (Child-Pugh Class B).' };
+        } else if (cyp === 'strong') {
+          am = isHigh ? '1 oblong tablet (V10) ONCE WEEKLY' : '2 round tablets (V4) ONCE WEEKLY';
+          alert = { cls: 'alert-amber', text: '<strong>Strong CYP3A Inhibitor Adjustment:</strong> Reduce to once-weekly dosing above. Avoid grapefruit.' };
+        } else if (cyp === 'mod') {
+          am = isHigh ? '1 oblong tablet (V10) EVERY OTHER DAY' : '2 round tablets (V4) EVERY OTHER DAY';
+          alert = { cls: 'alert-amber', text: '<strong>Moderate CYP3A Inhibitor Adjustment:</strong> Reduce to every-other-day dosing above. Avoid grapefruit.' };
+        } else if (hepatic === 'A') {
+          alert = { cls: 'alert-amber', text: '<strong>Mild Hepatic Impairment (Class A):</strong> Same dose; monitor LFTs closely.' };
+        }
+        drugs.push({
+          id: 'alyftrek',
+          name: 'Alyftrek',
+          generic: 'vanzacaftor / tezacaftor / deutivacaftor',
+          badges: [['Once Daily', 'badge-teal'], ['Boxed Warning: DILI', 'badge-red'], ['6 yrs+', 'badge-blue']],
+          am, pm, alert,
+          triple: true,
+          stepUp: isHigh
+            ? 'At adult/max tablet dose. Reassess only for drug interactions or hepatic changes.'
+            : 'Step up to 2 oblong V10 tablets daily when patient reaches \u226540 kg (88 lb) or turns 12 years old.',
+          mixNote: 'Swallow tablets whole with a fat-containing meal/snack at the same time each day.'
+        });
+      }
+
+      // 2. TRIKAFTA (2 yrs+)
+      if ((age === '2-5y' || age === '6-11y' || age === '12+') && tripleOkGeno) {
+        let am = '', pm = '', stepUp = '', mixNote = '';
+        const isSmall2_5 = age === '2-5y' && weight === '<14';
+        const isBig2_5 = age === '2-5y' && weight === '14+';
+        const isSmall6_11 = age === '6-11y' && weight === '<30';
+        if (isSmall2_5) {
+          am = '1 white & blue packet: ELX 80 mg / TEZ 40 mg / IVA 60 mg granules';
+          pm = '1 white & green packet: ivacaftor 59.5 mg granules (q12h)';
+          stepUp = 'Step up to white & orange AM (100/50/75 mg) + white & pink PM (75 mg) packets at \u226514 kg (31 lb).';
+          mixNote = 'Mix packet into 1 tsp (5 mL) room-temp soft food/liquid; consume within 1 hour with fat-containing food.';
+        } else if (isBig2_5) {
+          am = '1 white & orange packet: ELX 100 mg / TEZ 50 mg / IVA 75 mg granules';
+          pm = '1 white & pink packet: ivacaftor 75 mg granules (q12h)';
+          stepUp = 'Transition to tablets (2 light orange "T50" + 1 light blue "V 75") at age 6 years.';
+          mixNote = 'Mix packet into 1 tsp (5 mL) room-temp soft food/liquid; consume within 1 hour with fat-containing food.';
+        } else if (isSmall6_11) {
+          am = '2 light orange capsule-shaped tablets ("T50"): ELX 100/TEZ 50/IVA 75 mg total';
+          pm = '1 light blue capsule-shaped tablet ("V 75"): ivacaftor 75 mg (q12h)';
+          stepUp = 'Step up to 2 orange "T100" tablets AM + 1 light blue "V 150" tablet PM at \u226530 kg (66 lb) or age 12 yrs.';
+          mixNote = 'Take AM and PM doses ~12 hours apart with fat-containing food.';
+        } else {
+          am = '2 orange capsule-shaped tablets ("T100"): ELX 200/TEZ 100/IVA 150 mg total';
+          pm = '1 light blue capsule-shaped tablet ("V 150"): ivacaftor 150 mg (q12h)';
+          stepUp = 'At full adult dose. Consider once-daily Alyftrek if desired for pill/meal simplicity.';
+          mixNote = 'Take AM and PM doses ~12 hours apart with fat-containing food.';
+        }
+        let alert = null;
+        if (hepatic === 'C') {
+          alert = { cls: 'alert-red', text: '<strong>Do Not Use:</strong> Severe hepatic impairment (Child-Pugh Class C).' };
+        } else if (hepatic === 'B') {
+          alert = { cls: 'alert-red', text: '<strong>Not Recommended:</strong> Moderate hepatic impairment (Child-Pugh Class B).' };
+        } else if (cyp === 'strong') {
+          pm = 'NO evening ivacaftor dose';
+          am = isSmall2_5 ? '1 packet ELX 80/TEZ 40/IVA 60 mg TWICE weekly (3–4 days apart)'
+            : isBig2_5 ? '1 packet ELX 100/TEZ 50/IVA 75 mg TWICE weekly (3–4 days apart)'
+            : isSmall6_11 ? '2 light orange tabs AM TWICE weekly (3–4 days apart)'
+            : '2 orange tabs AM TWICE weekly (3–4 days apart)';
+          alert = { cls: 'alert-amber', text: '<strong>Strong CYP3A Inhibitor Adjustment:</strong> Twice-weekly AM dose only; omit ALL evening ivacaftor doses. Avoid grapefruit.' };
+        } else if (cyp === 'mod') {
+          pm = 'NO evening ivacaftor dose';
+          am = (isSmall2_5 || isBig2_5) ? 'Alternate-day AM packet schedule only (confirm exact packet rotation with CF pharmacy)'
+            : isSmall6_11 ? 'Day 1: 2 light orange tabs AM \u2022 Day 2: 1 light orange tab AM'
+            : 'Day 1: 2 orange tabs AM \u2022 Day 2: 1 orange tab AM';
+          alert = { cls: 'alert-amber', text: '<strong>Moderate CYP3A Inhibitor Adjustment:</strong> Alternating daily AM schedule; omit ALL evening ivacaftor doses. Confirm granule schedule with CF pharmacist.' };
+        } else if (hepatic === 'A') {
+          alert = { cls: 'alert-amber', text: '<strong>Mild Hepatic Impairment (Class A):</strong> Same dose; monitor LFTs closely.' };
+        }
+        drugs.push({
+          id: 'trikafta',
+          name: 'Trikafta',
+          generic: 'elexacaftor / tezacaftor / ivacaftor',
+          badges: [['Twice Daily', 'badge-blue'], ['Boxed Warning: DILI', 'badge-red'], ['2 yrs+', 'badge-blue']],
+          am, pm, alert, triple: true, stepUp, mixNote
+        });
+      }
+
+      // 3. KALYDECO (1 mo+)
+      if (gatingOk) {
+        let am = '', pm = '', stepUp = '', mixNote = '';
+        if (age === '1-2m') {
+          am = '1 packet granules: ivacaftor 5.8 mg'; pm = '1 packet: 5.8 mg (q12h)';
+          stepUp = 'Increase to 13.4 mg q12h at 2 months of age.';
+        } else if (age === '2-4m') {
+          am = '1 packet granules: ivacaftor 13.4 mg'; pm = '1 packet: 13.4 mg (q12h)';
+          stepUp = 'Increase to 25 mg q12h at 4 months (if \u22655 kg).';
+        } else if (age === '4-6m') {
+          am = '1 packet granules: ivacaftor 25 mg'; pm = '1 packet: 25 mg (q12h)';
+          stepUp = 'Increase to 50 mg q12h once \u22657 kg (after 6 mo of age).';
+        } else if ((age === '6-12m' && weight === '5-7') || (age === '2-5y' && weight === '<14')) {
+          am = age === '6-12m' ? '1 packet granules: ivacaftor 25 mg' : '1 packet granules: ivacaftor 50 mg';
+          pm = age === '6-12m' ? '1 packet: 25 mg (q12h)' : '1 packet: 50 mg (q12h)';
+          stepUp = age === '6-12m' ? 'Increase to 50 mg q12h at 7 kg.' : 'Increase to 75 mg q12h at \u226514 kg.';
+        } else if ((age === '6-12m' && weight === '7-14') || (age === '1y' && (weight === '7-9' || weight === '9-14'))) {
+          am = '1 packet granules: ivacaftor 50 mg'; pm = '1 packet: 50 mg (q12h)';
+          stepUp = 'Increase to 75 mg q12h when weight reaches \u226514 kg.';
+        } else if (age === '6-12m' || age === '1y' || age === '2-5y') {
+          am = '1 packet granules: ivacaftor 75 mg'; pm = '1 packet: 75 mg (q12h)';
+          stepUp = 'Switch to 150 mg tablets q12h at age 6 years.';
+        } else {
+          am = '1 light blue capsule-shaped tablet ("V 150"): ivacaftor 150 mg'; pm = '1 light blue capsule-shaped tablet ("V 150"): ivacaftor 150 mg (q12h)';
+          stepUp = 'At full adult dose. Consider triple therapy (Trikafta/Alyftrek) if genotype eligible.';
+        }
+        mixNote = (age === '6-11y' || age === '12+')
+          ? 'Swallow tablet whole with fat-containing food every 12 hours.'
+          : 'Mix packet in 1 tsp (5 mL) room-temp soft food/liquid; give within 1 hour with fat-containing food.';
+
+        let alert = null;
+        if ((age === '1-2m' || age === '2-4m' || age === '4-6m') && (hepatic !== 'none' || cyp !== 'none')) {
+          alert = { cls: 'alert-red', text: '<strong>Not Recommended (<6 mo):</strong> Avoid Kalydeco in infants 1–&lt;6 months with ANY hepatic impairment or strong/moderate CYP3A inhibitors.' };
+        } else if (cyp === 'strong') {
+          alert = { cls: 'alert-amber', text: '<strong>Strong CYP3A Inhibitor (6 mo+):</strong> Reduce to twice weekly (confirm exact dose with CF pharmacy). Avoid grapefruit.' };
+        } else if (cyp === 'mod') {
+          alert = { cls: 'alert-amber', text: '<strong>Moderate CYP3A Inhibitor (6 mo+):</strong> Reduce to once daily. Avoid grapefruit.' };
+        } else if (hepatic === 'B' || hepatic === 'C') {
+          alert = { cls: 'alert-amber', text: '<strong>Moderate/Severe Hepatic Impairment (6 mo+):</strong> Reduce dosing frequency per FDA label (Class B: once daily; Class C: once daily or less frequently).' };
+        }
+        drugs.push({
+          id: 'kalydeco',
+          name: 'Kalydeco',
+          generic: 'ivacaftor monotherapy',
+          badges: [['Twice Daily', 'badge-blue'], ['q3 mo LFTs \u00d7 1 yr', 'badge-teal'], ['1 mo+', 'badge-blue']],
+          am, pm, alert, triple: false, stepUp, mixNote
+        });
+      }
+
+      // 4. SYMDEKO (6 yrs+)
+      if ((age === '6-11y' || age === '12+') && (genotype === 'f508hom' || genotype === 'nonf508')) {
+        const isSmall = age === '6-11y' && weight === '<30';
+        let am = isSmall ? '1 tablet: TEZ 50 mg / IVA 75 mg' : '1 yellow tablet: TEZ 100 mg / IVA 150 mg';
+        let pm = isSmall ? '1 light blue tablet: ivacaftor 75 mg (q12h)' : '1 light blue tablet: ivacaftor 150 mg (q12h)';
+        let alert = null;
+        if (hepatic === 'B') {
+          pm = 'NO evening ivacaftor dose';
+          alert = { cls: 'alert-amber', text: '<strong>Child-Pugh B:</strong> Give 1 TEZ/IVA tablet once daily only; omit evening ivacaftor.' };
+        } else if (hepatic === 'C') {
+          pm = 'NO evening ivacaftor dose';
+          alert = { cls: 'alert-amber', text: '<strong>Child-Pugh C:</strong> Use with caution — 1 TEZ/IVA tablet once daily or less frequently; omit evening ivacaftor.' };
+        } else if (cyp === 'strong') {
+          pm = 'NO evening ivacaftor dose';
+          am += ' TWICE weekly (3–4 days apart)';
+          alert = { cls: 'alert-amber', text: '<strong>Strong CYP3A Inhibitor:</strong> Twice-weekly AM tablet only; omit evening ivacaftor.' };
+        } else if (cyp === 'mod') {
+          pm = 'NO evening ivacaftor dose';
+          am = 'Alternate Day 1 TEZ/IVA tablet / Day 2 IVA-only tablet';
+          alert = { cls: 'alert-amber', text: '<strong>Moderate CYP3A Inhibitor:</strong> Alternating daily single-tablet schedule; omit evening dose.' };
+        }
+        drugs.push({
+          id: 'symdeko',
+          name: 'Symdeko',
+          generic: 'tezacaftor / ivacaftor',
+          badges: [['Twice Daily', 'badge-blue'], ['q3 mo LFTs \u00d7 1 yr', 'badge-slate'], ['6 yrs+', 'badge-blue']],
+          am, pm, alert, triple: false,
+          stepUp: isSmall ? 'Step up to TEZ 100/IVA 150 mg AM + IVA 150 mg PM at \u226530 kg or age 12 yrs.' : 'At full adult dose (note: triple therapy typically preferred if eligible).',
+          mixNote: 'Take with fat-containing food ~12 hours apart. Avoid grapefruit.'
+        });
+      }
+
+      // 5. ORKAMBI (1 yr+, F508del/F508del ONLY)
+      if (genotype === 'f508hom' && (age === '1y' || age === '2-5y' || age === '6-11y' || age === '12+')) {
+        let am = '', pm = '', stepUp = '';
+        if (age === '1y') {
+          if (weight === '7-9') { am = '1 packet: LUM 75 mg / IVA 94 mg'; pm = '1 packet: LUM 75/IVA 94 mg (q12h)'; stepUp = 'Increase to 100/125 mg packets at 9 kg.'; }
+          else if (weight === '9-14') { am = '1 packet: LUM 100 mg / IVA 125 mg'; pm = '1 packet: LUM 100/IVA 125 mg (q12h)'; stepUp = 'Increase to 150/188 mg packets at \u226514 kg.'; }
+          else { am = '1 packet: LUM 150 mg / IVA 188 mg'; pm = '1 packet: LUM 150/IVA 188 mg (q12h)'; stepUp = 'At age 2 yrs, eligible to transition to Trikafta.'; }
+        } else if (age === '2-5y') {
+          if (weight === '<14') { am = '1 packet: LUM 100 mg / IVA 125 mg'; pm = '1 packet: LUM 100/IVA 125 mg (q12h)'; stepUp = 'Increase to 150/188 mg packets at \u226514 kg.'; }
+          else { am = '1 packet: LUM 150 mg / IVA 188 mg'; pm = '1 packet: LUM 150/IVA 188 mg (q12h)'; stepUp = 'Switch to tablets (2 tabs LUM 100/IVA 125 mg q12h) at age 6 yrs.'; }
+        } else if (age === '6-11y') {
+          am = '2 pink oval tablets ("1V125"): LUM 100 / IVA 125 mg each'; pm = '2 pink oval tablets ("1V125"): LUM 100 / IVA 125 mg each (q12h)';
+          stepUp = 'Increase to 2 tablets LUM 200/IVA 125 mg q12h at age 12 yrs.';
+        } else {
+          am = '2 pink oval tablets ("2V125"): LUM 200 / IVA 125 mg each'; pm = '2 pink oval tablets ("2V125"): LUM 200 / IVA 125 mg each (q12h)';
+          stepUp = 'At full adult dose (note: Trikafta/Alyftrek generally preferred if tolerated).';
+        }
+        let alert = null;
+        if (hepatic === 'B') {
+          alert = { cls: 'alert-amber', text: '<strong>Child-Pugh B:</strong> Reduce dose (6+ yrs: 2 tabs AM, 1 tab PM; 1–5 yrs: 1 packet AM daily + 1 packet PM qOD).' };
+        } else if (hepatic === 'C') {
+          alert = { cls: 'alert-amber', text: '<strong>Child-Pugh C:</strong> Use with caution (6+ yrs: 1 tab AM + 1 tab PM or less; 1–5 yrs: 1 packet AM only or less).' };
+        } else if (cyp === 'strong') {
+          alert = { cls: 'alert-amber', text: '<strong>Strong CYP3A Inhibitor (first week only):</strong> 1–5 yrs: 1 packet qOD; 6+ yrs: 1 tab daily for 7 days, then resume full dose.' };
+        }
+        drugs.push({
+          id: 'orkambi',
+          name: 'Orkambi',
+          generic: 'lumacaftor / ivacaftor',
+          badges: [['F508del/F508del Only', 'badge-slate'], ['q3 mo LFTs \u00d7 1 yr', 'badge-slate'], ['1 yr+', 'badge-blue']],
+          am, pm, alert, triple: false, stepUp,
+          mixNote: 'Take with fat-containing food q12h. Strong CYP3A inducer (reduces hormonal contraceptive efficacy).'
+        });
+      }
+
+      return drugs;
+    }
+
+    function buildSig(d) {
+      if (d.pm.startsWith('None')) {
+        return 'Take ' + d.am + ' PO with a fat-containing meal/snack at the same time each day. Avoid grapefruit.';
+      }
+      if (d.pm.startsWith('NO ')) {
+        return 'Take ' + d.am + ' PO with fat-containing food as directed (NO evening ivacaftor dose). Avoid grapefruit.';
+      }
+      return 'AM: Take ' + d.am + ' PO with fat-containing food. PM (~12 hrs later): Take ' + d.pm.replace(/\s*\(q12h\)/i, '') + ' PO with fat-containing food. Avoid grapefruit.';
+    }
+
+    function renderWeightButtons() {
+      const opts = WEIGHT_OPTIONS[state.age];
+      if (!opts.some(o => o.value === state.weight)) {
+        state.weight = opts[0].value;
+      }
+      const box = document.getElementById('group-weight');
+      box.className = opts.length === 1 ? '' : (opts.length === 3 ? 'grid-3' : 'grid-2');
+      box.innerHTML = opts.map(o =>
+        '<button type="button" class="pill-btn' + (state.weight === o.value ? ' active' : '') +
+        '" data-field="weight" data-value="' + o.value + '" style="width:100%;">' + o.label + '</button>'
+      ).join('');
+    }
+
+    function render() {
+      // Update active tabs
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+      const showMatrix = state.tab === 'matrix';
+      document.getElementById('layout-with-inputs').classList.toggle('hidden', showMatrix);
+      document.getElementById('panel-matrix').classList.toggle('hidden', !showMatrix);
+      document.getElementById('panel-clinician').classList.toggle('hidden', state.tab !== 'clinician');
+      document.getElementById('panel-family').classList.toggle('hidden', state.tab !== 'family');
+      if (showMatrix) return;
+
+      // Highlight inputs
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        if (btn.dataset.field && btn.dataset.field !== 'weight') {
+          btn.classList.toggle('active', state[btn.dataset.field] === btn.dataset.value);
+        }
+      });
+      renderWeightButtons();
+
+      const drugs = getEligibleDrugs();
+      const primary = drugs[0];
+      const ageLabel = document.querySelector('.pill-btn[data-field="age"][data-value="' + state.age + '"]').textContent;
+      const wObj = WEIGHT_OPTIONS[state.age].find(o => o.value === state.weight);
+
+      document.getElementById('banner-kicker').textContent =
+        (state.tab === 'clinician' ? 'Clinician / Coordinator View' : 'Family Handout View') + ' \u00b7 ' + ageLabel + ', ' + wObj.label;
+
+      if (drugs.length === 0) {
+        document.getElementById('banner-title').textContent = 'No FDA-approved modulator for this age/genotype';
+        document.getElementById('banner-sub').textContent = 'Check CFTR2.org for rare responsive variants or discuss clinical trials with CF specialist.';
+        document.getElementById('drug-cards').innerHTML =
+          '<div class="alert-box alert-info">No modulator matches this exact age/genotype selection. Kalydeco is approved down to <strong>1 month</strong> for gating/R117H variants; Orkambi at <strong>1 yr</strong> (F508del/F508del); Trikafta at <strong>2 yrs</strong>; Alyftrek &amp; Symdeko at <strong>6 yrs</strong>.</div>';
+        document.getElementById('family-timeline').innerHTML = '';
+        document.getElementById('family-copy-block').textContent = 'No modulator selected for this age and genotype.';
+        return;
+      }
+
+      document.getElementById('banner-title').textContent = drugs.map(d => d.name).join(' \u00b7 ');
+      document.getElementById('banner-sub').textContent =
+        drugs.length + ' FDA-labeled option' + (drugs.length > 1 ? 's' : '') + ' shown below. Verify exact genotype & drug interactions before starting.';
+
+      // Drug cards
+      document.getElementById('drug-cards').innerHTML = drugs.map(d => {
+        const badgesHtml = d.badges.map(b => '<span class="badge ' + b[1] + '">' + b[0] + '</span>').join('');
+        const alertHtml = d.alert ? '<div class="alert-box ' + d.alert.cls + '">' + d.alert.text + '</div>' : '';
+        return (
+          '<article class="drug-card">' +
+            '<div class="drug-head">' +
+              '<div><h3 class="drug-name">' + d.name + ' <span class="drug-generic">' + d.generic + '</span></h3></div>' +
+              '<div class="badge-row">' + badgesHtml + '</div>' +
+            '</div>' +
+            '<div class="drug-body">' +
+              alertHtml +
+              '<div class="dose-grid">' +
+                '<div class="dose-box"><div class="dose-label">Morning / Main Dose</div><div class="dose-val">' + d.am + '</div></div>' +
+                '<div class="dose-box pm"><div class="dose-label">Evening Dose (~12h later)</div><div class="dose-val">' + d.pm + '</div></div>' +
+              '</div>' +
+              '<div class="sig-box">' +
+                '<div class="sig-text">' +
+                  '<div class="sig-kicker">Suggested Rx Sig (with pill/packet colors)</div>' +
+                  '<span id="sig-' + d.id + '">' + buildSig(d) + '</span>' +
+                '</div>' +
+                '<button type="button" class="action-btn copy-sig-btn" data-sigid="sig-' + d.id + '" style="padding:4px 9px;font-size:11px;">Copy Sig</button>' +
+              '</div>' +
+              '<div style="font-size:12px;color:#475569;"><strong>Administration:</strong> ' + d.mixNote + '</div>' +
+              '<div class="stepup-line"><strong>When to Increase / Transition:</strong> ' + d.stepUp + '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      // RN Checklist
+      const isTriple = drugs.some(d => d.triple);
+      const isPeds = state.age !== '12+';
+      const checklistItems = [
+        { id: 'geno', text: 'Confirm CFTR genotype report matches FDA-labeled responsiveness (check CFTR2 if rare).' },
+        { id: 'labs', text: isTriple ? 'Order baseline LFTs: ALT, AST, alkaline phosphatase, and total bilirubin.' : 'Order baseline LFTs: ALT, AST, and total bilirubin.' },
+        { id: 'ddi', text: 'Review med list for CYP3A inhibitors/inducers (azoles, clarithromycin, rifampin, St. John\u2019s wort) & grapefruit counseling.' },
+        { id: 'eye', text: 'Place baseline & follow-up pediatric ophthalmology referral (cataract screening for patients <18 yrs).' },
+        { id: 'bp', text: 'Document baseline blood pressure, weight/height, and (if using Trikafta/Alyftrek) baseline mood/sleep/headache screen.' },
+        { id: 'recall', text: isTriple
+            ? 'Schedule LFT recall orders: monthly \u00d7 6 months \u2192 q3 months \u00d7 12 months \u2192 annually.'
+            : 'Schedule LFT recall orders: q3 months \u00d7 1 year \u2192 annually.' },
+        { id: 'sp', text: 'Submit specialty pharmacy prescription + prior authorization & confirm fat-containing food teaching.' }
+      ];
+      document.getElementById('rn-checklist').innerHTML = checklistItems.map(item => {
+        const done = !!state.checked[item.id];
+        return (
+          '<label class="chk-row' + (done ? ' done' : '') + '">' +
+            '<input type="checkbox" data-chk="' + item.id + '"' + (done ? ' checked' : '') + ' />' +
+            '<span>' + item.text + '</span>' +
+          '</label>'
+        );
+      }).join('');
+
+      // Family Timeline
+      document.getElementById('family-drug-subtitle').textContent = 'Shown for ' + primary.name + ' (' + ageLabel + ', ' + wObj.label + ').';
+      const steps = isTriple
+        ? [
+            { when: 'Before Starting', what: 'Baseline Blood Work + Eye Exam', note: 'Liver panel (ALT/AST/ALP/bili) & ophthalmology check.' },
+            { when: 'Months 1–6', what: 'Blood Work Every Month', note: 'Required for triple modulators to keep liver safe.' },
+            { when: 'Months 7–18', what: 'Blood Work Every 3 Months', note: 'Once the first 6 monthly checks look great.' },
+            { when: 'Yearly After', what: 'Annual Labs + Eye Check', note: 'Plus routine BP & growth checks at CF visits.' }
+          ]
+        : [
+            { when: 'Before Starting', what: 'Baseline Blood Work + Eye Exam', note: 'Liver panel (ALT/AST/bili) & ophthalmology check.' },
+            { when: 'First Year', what: 'Blood Work Every 3 Months', note: '4 checks during year 1 to track liver health.' },
+            { when: 'Yearly After', what: 'Annual Labs + Eye Check', note: 'Plus routine BP & growth checks at CF visits.' }
+          ];
+      document.getElementById('family-timeline').innerHTML = steps.map(s =>
+        '<div class="t-step"><div class="t-when">' + s.when + '</div><div class="t-what">' + s.what + '</div><div class="t-note">' + s.note + '</div></div>'
+      ).join('');
+
+      const familyText =
+        'Starting ' + primary.name + ' (' + ageLabel + ', ' + wObj.label + ')\n\n' +
+        '• Dose: ' + primary.am + (primary.pm.startsWith('None') ? '' : ' | PM: ' + primary.pm) + '\n' +
+        '• How to take it: ' + primary.mixNote + '\n' +
+        '• Foods/meds to flag: Avoid grapefruit/grapefruit juice. Tell your CF team before starting any new antibiotics, antifungals, or herbal supplements.\n' +
+        '• Blood work schedule: ' + (isTriple ? 'Before starting, every month for 6 months, every 3 months for the next 12 months, then once a year.' : 'Before starting, every 3 months during the first year, then once a year.') + '\n' +
+        '• Eye exams: Children & teens need a baseline eye exam and follow-up checks to watch for rare cataracts.\n' +
+        '• Call our CF team right away for: Yellowing of skin/eyes, dark urine, upper-right belly pain, rash, unusual/severe headaches, vision changes, or big mood/sleep changes.';
+      document.getElementById('family-copy-block').textContent = familyText;
+      renderInsurance();
+    }
+
+    function renderInsurance() {
+      const sel = document.getElementById('ins-select');
+      if (!sel) return;
+      if (!sel.options.length) {
+        sel.innerHTML = INSURANCE_MAP.map(i => '<option value="' + i.id + '">' + i.plan + '</option>').join('');
+      }
+      sel.value = state.insurance;
+      const item = INSURANCE_MAP.find(i => i.id === state.insurance) || INSURANCE_MAP[0];
+      document.getElementById('ins-result').innerHTML =
+        '<strong>Specialty Pharmacy:</strong> ' + item.pharmacy +
+        '<div style="margin-top:4px;font-size:11.5px;color:#475569;">' + item.note + '</div>';
+    }
+
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab-btn');
+      if (tab) {
+        state.tab = tab.dataset.tab;
+        render();
+        return;
+      }
+      const copySig = e.target.closest('.copy-sig-btn');
+      if (copySig) {
+        const el = document.getElementById(copySig.dataset.sigid);
+        if (el) copyText(el.textContent, 'Rx Sig copied');
+        return;
+      }
+      const pill = e.target.closest('.pill-btn');
+      if (pill && pill.dataset.field) {
+        state[pill.dataset.field] = pill.dataset.value;
+        render();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'ins-select') {
+        state.insurance = e.target.value;
+        renderInsurance();
+        return;
+      }
+      if (e.target.dataset.chk) {
+        state.checked[e.target.dataset.chk] = e.target.checked;
+        e.target.closest('.chk-row').classList.toggle('done', e.target.checked);
+      }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.age = '6-11y'; state.weight = '<30'; state.genotype = 'f508hom';
+      state.hepatic = 'none'; state.cyp = 'none'; state.checked = {};
+      render(); showToast('Reset to default profile');
+    });
+
+    document.getElementById('btn-copy-rn').addEventListener('click', () => {
+      const drugs = getEligibleDrugs();
+      if (!drugs.length) return;
+      const isTriple = drugs.some(d => d.triple);
+      const txt =
+        'CFTR Modulator Initiation Note (' + drugs.map(d => d.name).join('/') + ')\n' +
+        '- Baseline labs: ' + (isTriple ? 'ALT, AST, Alk Phos, total bilirubin' : 'ALT, AST, total bilirubin') + '\n' +
+        '- Recall schedule: ' + (isTriple ? 'Monthly x6 mo, q3 mo x12 mo, then annually' : 'q3 mo x1 yr, then annually') + '\n' +
+        '- Referral: Pediatric ophthalmology (baseline & follow-up cataract exam)\n' +
+        '- Check: CYP3A DDI screen, BP, weight, mood/sleep/headache screen';
+      copyText(txt, 'Coordinator note copied');
+    });
+
+    document.getElementById('btn-copy-family').addEventListener('click', () => {
+      copyText(document.getElementById('family-copy-block').textContent, 'Family handout copied for MyChart/AVS');
+    });
+
+    render();
+  </script>
+</body>
+</html>

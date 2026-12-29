@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b45309" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CF Reminders" />
+  <meta name="description" content="100% offline-ready, zero-PHI Cystic Fibrosis age-based clinical screening and care reminders based on CF Foundation guidelines." />
+  <title>CF Age-Based Reminders</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b45309'/%3E%3Crect x='14' y='18' width='36' height='34' rx='6' fill='none' stroke='%23fffbeb' stroke-width='4'/%3E%3Cline x1='14' y1='29' x2='50' y2='29' stroke='%23fffbeb' stroke-width='4'/%3E%3Cline x1='24' y1='12' x2='24' y2='22' stroke='%23fffbeb' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='40' y1='12' x2='40' y2='22' stroke='%23fffbeb' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M24 41l5 5 11-11' fill='none' stroke='%23fde68a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23b45309'/%3E%3Crect x='38' y='50' width='104' height='96' rx='16' fill='none' stroke='%23fffbeb' stroke-width='10'/%3E%3Cline x1='38' y1='80' x2='142' y2='80' stroke='%23fffbeb' stroke-width='10'/%3E%3Cline x1='66' y1='34' x2='66' y2='62' stroke='%23fffbeb' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='114' y1='34' x2='114' y2='62' stroke='%23fffbeb' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M68 113l14 14 30-30' fill='none' stroke='%23fde68a' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #fffbeb;
+      --surface-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #b45309;
+      --accent-bright: #d97706;
+      --accent-dark: #92400e;
+      --accent-soft: #fef3c7;
+      --accent-border: #fcd34d;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --info: #0369a1;
+      --info-bg: #f0f9ff;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.28);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+      border-color: var(--ink-muted);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Cards & Controls */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .controls-grid {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .age-inputs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stepper-group button {
+      width: 36px;
+      height: 40px;
+      border: none;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s;
+    }
+
+    .stepper-group button:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .stepper-group input {
+      width: 56px;
+      height: 40px;
+      border: none;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      -moz-appearance: textfield;
+    }
+
+    .stepper-group input::-webkit-outer-spin-button,
+    .stepper-group input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .stepper-group input:focus {
+      outline: none;
+      background: var(--surface-soft);
+    }
+
+    .stepper-unit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-right: 10px;
+    }
+
+    .age-readout {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      font-family: var(--font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-dark);
+      background: var(--surface-soft);
+    }
+
+    .preset-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Toggles */
+    .toggle-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .toggle-row:hover {
+      border-color: var(--accent-border);
+    }
+
+    .toggle-row.on {
+      border-color: var(--accent-border);
+      background: var(--surface-soft);
+    }
+
+    .toggle-info {
+      min-width: 0;
+    }
+
+    .toggle-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .toggle-sub {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background 0.18s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.accent .kpi-value {
+      color: var(--accent-dark);
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* Filter & Search Bar */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-chip {
+      font-family: var(--font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-soft);
+    }
+
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-head .meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Reminder Cards */
+    .reminder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .reminder-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .r-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-bright);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .r-card.freq-quarterly { border-left-color: var(--info); }
+    .r-card.freq-annual { border-left-color: var(--accent-bright); }
+    .r-card.freq-biennial { border-left-color: var(--teal); }
+    .r-card.freq-5yr { border-left-color: var(--indigo); }
+    .r-card.freq-once { border-left-color: #475569; }
+    .r-card.freq-conditional { border-left-color: var(--rose); }
+
+    .r-card.checked {
+      background: #f8fafc;
+      opacity: 0.72;
+    }
+
+    .r-card.checked .r-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .r-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .r-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .r-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-quarterly { background: var(--info-bg); color: var(--info); }
+    .badge-annual { background: var(--accent-soft); color: var(--accent-dark); }
+    .badge-biennial { background: var(--teal-bg); color: var(--teal); }
+    .badge-5yr { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-once { background: var(--surface-muted); color: #334155; }
+    .badge-conditional { background: var(--rose-bg); color: var(--rose); }
+    .badge-cat { background: var(--surface-muted); color: var(--ink-secondary); font-weight: 600; }
+    .badge-age { background: #ffffff; border: 1px solid var(--border-strong); color: var(--ink-muted); font-weight: 600; }
+
+    .r-title {
+      margin: 0 0 4px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .r-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .r-foot {
+      margin-top: 7px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .r-card.upcoming {
+      border-left-color: #94a3b8;
+      background: #fcfdff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Timeline View */
+    .stage-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stage-jump {
+      font-family: var(--font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .stage-jump:hover {
+      background: var(--surface-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-dark);
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+
+    .stage-header:hover {
+      background: var(--surface-soft);
+    }
+
+    .stage-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stage-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stage-count {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stage-body {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 14px;
+      background: var(--bg);
+      display: none;
+    }
+
+    .stage-card.open .stage-body {
+      display: block;
+    }
+
+    .stage-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .stage-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .stage-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stage-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* Thresholds View */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .ref-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .ref-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ref-card .ref-sub {
+      margin: 0 0 11px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .ref-table th, .ref-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
+    }
+
+    .ref-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+    }
+
+    .ref-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1060px;
+      margin: 24px auto 0;
+      padding: 14px 16px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .footer strong {
+      color: var(--ink-secondary);
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .topbar {
+        position: static;
+        background: #ffffff;
+      }
+      .topbar-actions, .tabs, .filter-bar, .preset-chips, .stage-jumps, .stage-actions, .btn-outline {
+        display: none !important;
+      }
+      .panel, .kpi-card, .r-card, .ref-card, .stage-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .stage-body {
+        display: block !important;
+      }
+      .r-card.checked {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fffbeb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <path d="M9 15l2 2 4-4" stroke="#fde68a"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>CF Age-Based Reminders</h1>
+          <p>CFF Guideline Screening &amp; Routine Care Reference</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" title="Works 100% offline with zero network calls or patient data storage">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Offline • Zero PHI
+        </span>
+        <button class="btn-outline" id="printBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="checker" id="tab-checker">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 15"></polyline>
+        </svg>
+        Age Checker
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="timeline" id="tab-timeline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="4" cy="6" r="1.5" fill="currentColor"></circle>
+          <circle cx="4" cy="12" r="1.5" fill="currentColor"></circle>
+          <circle cx="4" cy="18" r="1.5" fill="currentColor"></circle>
+        </svg>
+        Full Timeline
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="thresholds" id="tab-thresholds">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="14" y2="17"></line>
+        </svg>
+        Thresholds &amp; Cutoffs
+      </button>
+    </nav>
+
+    <!-- VIEW 1: AGE CHECKER -->
+    <section id="view-checker" class="view active" role="tabpanel" aria-labelledby="tab-checker">
+      <div class="panel">
+        <div class="controls-grid">
+          <div>
+            <span class="section-label">Age Lookup (No PHI Stored)</span>
+            <div class="age-inputs">
+              <div class="stepper-group" aria-label="Age in years">
+                <button type="button" id="yrDown" aria-label="Decrease years">−</button>
+                <input type="number" id="ageYears" min="0" max="80" value="10" inputmode="numeric" />
+                <span class="stepper-unit">yr</span>
+                <button type="button" id="yrUp" aria-label="Increase years">+</button>
+              </div>
+              <div class="stepper-group" aria-label="Additional months">
+                <button type="button" id="moDown" aria-label="Decrease months">−</button>
+                <input type="number" id="ageMonths" min="0" max="11" value="0" inputmode="numeric" />
+                <span class="stepper-unit">mo</span>
+                <button type="button" id="moUp" aria-label="Increase months">+</button>
+              </div>
+              <span class="age-readout" id="stageReadout">Pre-Teen (10–11 yr)</span>
+            </div>
+            <div class="preset-chips" id="presetChips" aria-label="Quick age presets">
+              <button type="button" class="preset-chip" data-yr="0" data-mo="6">6 mo</button>
+              <button type="button" class="preset-chip" data-yr="3" data-mo="0">3 yr</button>
+              <button type="button" class="preset-chip" data-yr="6" data-mo="0">6 yr</button>
+              <button type="button" class="preset-chip" data-yr="8" data-mo="0">8 yr</button>
+              <button type="button" class="preset-chip active" data-yr="10" data-mo="0">10 yr</button>
+              <button type="button" class="preset-chip" data-yr="12" data-mo="0">12 yr</button>
+              <button type="button" class="preset-chip" data-yr="16" data-mo="0">16 yr</button>
+              <button type="button" class="preset-chip" data-yr="21" data-mo="0">21 yr</button>
+              <button type="button" class="preset-chip" data-yr="40" data-mo="0">40 yr</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="section-label">Clinical Context Modifiers</span>
+            <div class="toggle-list">
+              <label class="toggle-row on" id="rowModulator">
+                <span class="toggle-info">
+                  <span class="toggle-title">On CFTR Modulator</span>
+                  <span class="toggle-sub">Triggers &lt;18 yr baseline &amp; annual slit-lamp eye exam</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="ctxModulator" checked />
+                  <span class="slider"></span>
+                </span>
+              </label>
+              <label class="toggle-row" id="rowExpectorating">
+                <span class="toggle-info">
+                  <span class="toggle-title">Spontaneously Expectorating</span>
+                  <span class="toggle-sub">Enables annual NTM/AFB sputum culture reminder</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="ctxExpectorating" />
+                  <span class="slider"></span>
+                </span>
+              </label>
+              <label class="toggle-row" id="rowTransplant">
+                <span class="toggle-info">
+                  <span class="toggle-title">Solid Organ Transplant</span>
+                  <span class="toggle-sub">Starts CRC screening at age 30+ (within 2 yr post-tx)</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="ctxTransplant" />
+                  <span class="slider"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-live="polite">
+        <div class="kpi-card accent">
+          <div class="kpi-label">Active Now</div>
+          <div class="kpi-value" id="kpiActive">0</div>
+          <div class="kpi-sub" id="kpiCheckedSub">0 reviewed this session</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Quarterly</div>
+          <div class="kpi-value" id="kpiQuarterly">0</div>
+          <div class="kpi-sub">Routine 4x/yr visits</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Annual</div>
+          <div class="kpi-value" id="kpiAnnual">0</div>
+          <div class="kpi-sub">Once-yearly screens</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Next Milestone</div>
+          <div class="kpi-value" id="kpiNextAge">—</div>
+          <div class="kpi-sub" id="kpiNextLabel">Upcoming unlock</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Filter reminders (e.g., OGTT, IgE, DEXA, ultrasound, eye, PHQ-9, NTM)..." />
+          </div>
+          <button type="button" class="btn-outline" id="resetChecksBtn">Reset Checks</button>
+        </div>
+        <div class="cat-chips" id="catChips"></div>
+      </div>
+
+      <div class="section-head">
+        <h2>
+          Active / Due at <span id="activeAgeHeading">10 yr 0 mo</span>
+        </h2>
+        <span class="meta" id="activeCountMeta">0 items shown</span>
+      </div>
+      <div class="reminder-grid" id="activeGrid"></div>
+
+      <div class="section-head" style="margin-top: 26px;">
+        <h2>Coming Up Next</h2>
+        <span class="meta">Preview of next age-triggered milestones</span>
+      </div>
+      <div class="reminder-grid" id="upcomingGrid"></div>
+    </section>
+
+    <!-- VIEW 2: FULL TIMELINE -->
+    <section id="view-timeline" class="view" role="tabpanel" aria-labelledby="tab-timeline">
+      <div class="stage-jumps" id="stageJumps"></div>
+      <div id="timelineContainer"></div>
+    </section>
+
+    <!-- VIEW 3: THRESHOLDS & CUTOFFS -->
+    <section id="view-thresholds" class="view" role="tabpanel" aria-labelledby="tab-thresholds">
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>OGTT / CFRD Diagnostic Cutoffs</h3>
+          <p class="ref-sub">2-hour 75 g OGTT (morning, 8-hr fast) • Annual starting age 10 yr</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Fasting (0 hr)</th>
+                <th>2-Hour</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Normal (NGT)</strong></td>
+                <td>&lt;100 mg/dL (&lt;5.6)</td>
+                <td>&lt;140 mg/dL (&lt;7.8)</td>
+              </tr>
+              <tr>
+                <td><strong>Impaired Fasting (IFG)</strong></td>
+                <td>100–125 mg/dL (5.6–6.9)</td>
+                <td>&lt;140 mg/dL (NA)</td>
+              </tr>
+              <tr>
+                <td><strong>Impaired Glucose (IGT)</strong></td>
+                <td>&lt;100 mg/dL (&lt;5.6)</td>
+                <td>140–199 mg/dL (7.8–11.1)</td>
+              </tr>
+              <tr>
+                <td><strong>CFRD (FH−)</strong></td>
+                <td>&lt;126 mg/dL (&lt;7.0)</td>
+                <td><strong>≥200 mg/dL (≥11.1)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>CFRD (FH+)</strong></td>
+                <td><strong>≥126 mg/dL (≥7.0)</strong></td>
+                <td><strong>≥200 mg/dL (≥11.1)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>HbA1c caveat:</strong> HbA1c ≥6.5% is diagnostic of CFRD, but HbA1c is often falsely low in CF — a normal value does <strong>not</strong> rule out CFRD. High-risk children &lt;10 yr may warrant earlier screening.
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3>ABPA Total Serum IgE Algorithm</h3>
+          <p class="ref-sub">Annual serum total IgE • High suspicion &gt;6 yr (CFF Consensus)</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Total Serum IgE</th>
+                <th>Recommended Next Step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>&lt;200 IU/mL</strong></td>
+                <td>Routine annual rescreening if clinically stable.</td>
+              </tr>
+              <tr>
+                <td><strong>200–500 IU/mL</strong></td>
+                <td>If ABPA is suspected, repeat total IgE in <strong>1–3 months</strong>. Repeat off systemic steroids if on steroids.</td>
+              </tr>
+              <tr>
+                <td><strong>&gt;500 IU/mL</strong></td>
+                <td>Check immediate skin reactivity or in vitro specific IgE to <em>Aspergillus fumigatus</em>; evaluate minimal diagnostic criteria (e.g., IgG/precipitins, new CXR/CT findings).</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            Watch for unexplained wheezing, pulmonary decline unresponsive to standard CF antibiotics/ACT, or new mid-/upper-zone infiltrates and mucus plugging.
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3>2024 Hepatobiliary Screening (CFHBI)</h3>
+          <p class="ref-sub">Sellers et al., <em>Hepatology</em> May 2024 (reviewed July 2025)</p>
+          <ul class="ref-list">
+            <li><strong>Annual labs (at diagnosis, clinically stable):</strong> Total bilirubin, AST, ALT, alkaline phosphatase, GGT, and platelet count.</li>
+            <li><strong>Annual physical exam:</strong> Liver-specific exam for hepatosplenomegaly (every in-person visit if CFHBI is present).</li>
+            <li><strong>Abdominal ultrasound (liver &amp; spleen):</strong> At least <strong>every 2 years</strong> starting at <strong>age 3 yr</strong> (or at diagnosis if &gt;3 yr) through late adolescence. Adults: baseline US has value; optimal repeat interval undefined.</li>
+            <li><strong>If CFHBI / aCFLD present:</strong> Calculate ≥1 fibrosis index (e.g., APRI or GPR) annually, perform annual elastography (if available), and increase CF dietitian evaluation to ≥2x/yr.</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h3>DXA Bone Health Follow-Up</h3>
+          <p class="ref-sub">Pediatric at-risk (8–17 yr) &amp; all adults (by age 18 yr)</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Baseline Z- or T-Score</th>
+                <th>Repeat DXA Interval</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>&gt; −1.0</strong></td>
+                <td>Every <strong>5 years</strong></td>
+              </tr>
+              <tr>
+                <td><strong>≤ −1.0 and &gt; −2.0</strong></td>
+                <td>Every <strong>2–4 years</strong></td>
+              </tr>
+              <tr>
+                <td><strong>≤ −2.0</strong></td>
+                <td><strong>Annually</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Age 8–17 yr triggers:</strong> &lt;90% IBW, FEV<sub>1</sub> &lt;50% pred, glucocorticoids ≥5 mg/day for ≥90 days/yr, delayed puberty, or fracture history. Use <strong>Z-scores</strong> for &lt;18 yr (equivalent 18–30 yr); use <strong>T-scores</strong> ≥30 yr.
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3>Mental Health Screening (PHQ-9 / GAD-7)</h3>
+          <p class="ref-sub">Annual • Patients ≥12 yr &amp; ≥1 caregiver for ages 0–17 yr</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Score Range</th>
+                <th>Stepped Care Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>10–14 (Moderate)</strong></td>
+                <td>Offer/refer for psychological interventions (CBT, IPT); consider pharmacotherapy if unavailable, declined, or incomplete response.</td>
+              </tr>
+              <tr>
+                <td><strong>15+ (Severe)</strong></td>
+                <td>Severe depression: combined therapy + antidepressant. Severe anxiety: exposure-based CBT (consider antidepressant if unavailable/not fully effective).</td>
+              </tr>
+              <tr>
+                <td><strong>PHQ-9 Q9 &gt; 0</strong></td>
+                <td>Follow clinic safety protocol to assess suicidal ideation / self-harm risk immediately.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-card">
+          <h3>CRC Screening &amp; Intensive Bowel Prep</h3>
+          <p class="ref-sub">Colonoscopy preferred • Start age 40 yr (or 30+ yr post-transplant)</p>
+          <ul class="ref-list">
+            <li><strong>Standard CF:</strong> Begin age <strong>40 yr</strong>, repeat every <strong>5 years</strong> (or 3 yr if adenomatous polyps found).</li>
+            <li><strong>Solid organ transplant:</strong> Begin age <strong>30+ yr</strong> within <strong>2 years</strong> post-transplant (unless negative colonoscopy in past 5 yr), then every 5 yr.</li>
+            <li><strong>Intensive bowel prep (CFF Consensus):</strong> <strong>3–4 washes</strong> (minimum <strong>1 L purgative per wash</strong>), with the final wash completed <strong>4–6 hours prior</strong> to colonoscopy.</li>
+            <li>Stool-based tests, CT colonography, and flexible sigmoidoscopy have insufficient evidence for CF screening.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Zero PHI / Clinical Reference Notice:</strong> This tool runs 100% offline in your browser with no external scripts, CDNs, or network requests. No patient data is entered, saved, or transmitted; review checkboxes reset automatically when the page reloads. Always verify screening cadence against patient-specific clinical status, local CF center protocols, and current <strong>Cystic Fibrosis Foundation (CFF)</strong> clinical care guidelines.
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CATEGORIES = [
+        "All",
+        "Labs & Screening",
+        "Pulmonary & Micro",
+        "Imaging",
+        "Mental Health & Transition",
+        "Modulator / Conditional",
+        "GI / Bone / Preventive"
+      ];
+
+      const STAGES = [
+        { id: "infant", label: "0–2 yr", name: "Infant", minMo: 0, maxMo: 23, sampleYr: 0, sampleMo: 6 },
+        { id: "preschool", label: "2–5 yr", name: "Preschool", minMo: 24, maxMo: 71, sampleYr: 3, sampleMo: 0 },
+        { id: "school", label: "6–9 yr", name: "Early School Age", minMo: 72, maxMo: 119, sampleYr: 6, sampleMo: 0 },
+        { id: "preteen", label: "10–11 yr", name: "Pre-Teen", minMo: 120, maxMo: 143, sampleYr: 10, sampleMo: 0 },
+        { id: "adolescent", label: "12–17 yr", name: "Adolescent", minMo: 144, maxMo: 215, sampleYr: 12, sampleMo: 0 },
+        { id: "youngadult", label: "18–29 yr", name: "Young Adult", minMo: 216, maxMo: 359, sampleYr: 21, sampleMo: 0 },
+        { id: "adult", label: "30–39 yr", name: "Adult", minMo: 360, maxMo: 479, sampleYr: 32, sampleMo: 0 },
+        { id: "mature", label: "40+ yr", name: "Mature Adult", minMo: 480, maxMo: 999, sampleYr: 40, sampleMo: 0 }
+      ];
+
+      const FREQ_ORDER = {
+        quarterly: 1,
+        annual: 2,
+        biennial: 3,
+        "5yr": 4,
+        conditional: 5,
+        once: 6
+      };
+
+      const FREQ_LABEL = {
+        quarterly: "Quarterly",
+        annual: "Annual",
+        biennial: "Every 2 yr",
+        "5yr": "Every 5 yr",
+        conditional: "Conditional",
+        once: "Baseline / Once"
+      };
+
+      const REMINDERS = [
+        {
+          id: "nbs_visit",
+          title: "Initial Accredited CF Center Visit",
+          category: "Pulmonary & Micro",
+          freq: "once",
+          minMo: 0,
+          maxMo: 23,
+          ageBadge: "0–2 yr",
+          desc: "Goal: initial CF care center visit within 24–72 hr (1–3 working days if asymptomatic) after positive newborn screen diagnosis.",
+          source: "CFF Infant Care Guidelines",
+          timelineStage: "infant"
+        },
+        {
+          id: "sweat_test",
+          title: "Sweat Chloride Confirmation Test",
+          category: "Labs & Screening",
+          freq: "once",
+          minMo: 0,
+          maxMo: 23,
+          ageBadge: "≥48 hr, ≥36 wk CGA, ≥2 kg",
+          desc: "Gold standard for CF diagnosis; perform only at a CFF-accredited laboratory meeting minimum age/weight criteria.",
+          source: "CFF Diagnostic / Infant Care",
+          timelineStage: "infant"
+        },
+        {
+          id: "fecal_elastase",
+          title: "Stool Fecal Elastase",
+          category: "GI / Bone / Preventive",
+          freq: "once",
+          minMo: 0,
+          maxMo: 23,
+          ageBadge: "At diagnosis",
+          desc: "Assess pancreatic sufficiency vs. insufficiency at least once upon diagnosis (and as clinically indicated). Reliable regardless of exogenous PERT.",
+          source: "CFF Infant / Primary Care Guide",
+          timelineStage: "infant"
+        },
+        {
+          id: "infant_cxr",
+          title: "Infant Baseline & Repeat Chest X-Ray",
+          category: "Imaging",
+          freq: "once",
+          minMo: 0,
+          maxMo: 23,
+          ageBadge: "0–2 yr",
+          desc: "Obtain baseline CXR at 3–6 mo and repeat within the first 2 yr of life. Routine surveillance chest CT is NOT recommended in infants <2 yr.",
+          source: "CFF Infant Care Guidelines",
+          timelineStage: "infant"
+        },
+        {
+          id: "infant_pft",
+          title: "Infant PFTs (Adjunctive)",
+          category: "Pulmonary & Micro",
+          freq: "conditional",
+          minMo: 0,
+          maxMo: 23,
+          ageBadge: "0–2 yr",
+          desc: "May be considered as an adjunctive tool to monitor respiratory status (Grade C). Consider bronchoscopy/BAL if failing therapy.",
+          source: "CFF Infant Care Guidelines",
+          timelineStage: "infant"
+        },
+        {
+          id: "resp_culture",
+          title: "Respiratory Microbiology Culture (OP or Sputum)",
+          category: "Pulmonary & Micro",
+          freq: "quarterly",
+          minMo: 0,
+          maxMo: 999,
+          ageBadge: "All ages",
+          desc: "At least quarterly (4x/yr) to monitor respiratory flora and guide exacerbation therapy. Use OP/deep throat swabs if unable to expectorate.",
+          source: "CFF Clinical Care Guidelines",
+          timelineStage: "infant"
+        },
+        {
+          id: "annual_labs",
+          title: "Annual CF Bloodwork Panel",
+          category: "Labs & Screening",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 999,
+          ageBadge: "All ages (at dx)",
+          desc: "Draw when clinically stable: CBC, CMP, total bilirubin, AST, ALT, alkaline phosphatase, GGT, platelets, fat-soluble vitamins (A, D, E), and PT/INR.",
+          source: "CFF + 2024 Hepatobiliary Consensus",
+          timelineStage: "infant"
+        },
+        {
+          id: "abd_exam",
+          title: "Liver-Specific Abdominal Physical Exam",
+          category: "GI / Bone / Preventive",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 999,
+          ageBadge: "All ages (at dx)",
+          desc: "Assess annually for hepatosplenomegaly / firm liver edge. Increase to every in-person visit if CF hepatobiliary involvement (CFHBI) is present.",
+          source: "CFF Hepatobiliary Consensus 2024",
+          timelineStage: "infant"
+        },
+        {
+          id: "caregiver_mh",
+          title: "Caregiver Depression & Anxiety Screening",
+          category: "Mental Health & Transition",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 215,
+          ageBadge: "0–17 yr (caregiver)",
+          desc: "Screen ≥1 primary caregiver annually using PHQ-9/PHQ-8/PHQ-2 and GAD-7/GAD-2 with stepped-care referral plan as needed.",
+          source: "CFF Depression & Anxiety Guidelines",
+          timelineStage: "infant"
+        },
+        {
+          id: "ppsv23",
+          title: "PPSV23 Pneumococcal Vaccine (1st Dose)",
+          category: "GI / Bone / Preventive",
+          freq: "once",
+          minMo: 24,
+          maxMo: 71,
+          ageBadge: "2–5 yr",
+          desc: "Administer first dose of PPSV23 at least 8 weeks after the last pneumococcal conjugate vaccine (PCV) dose.",
+          source: "CFF Preschool Guidelines",
+          timelineStage: "preschool"
+        },
+        {
+          id: "preschool_imaging",
+          title: "Preschool Chest Imaging (CXR or Low-Dose CT)",
+          category: "Imaging",
+          freq: "biennial",
+          minMo: 24,
+          maxMo: 71,
+          ageBadge: "2–5 yr",
+          desc: "Minimum CXR every other year to track lung disease progression. Low-dose chest CT every 2–3 yr may replace CXR (lowest possible radiation).",
+          source: "CFF Preschool Guidelines",
+          timelineStage: "preschool"
+        },
+        {
+          id: "attempt_spiro",
+          title: "Attempt Spirometry (Developmental Readiness)",
+          category: "Pulmonary & Micro",
+          freq: "quarterly",
+          minMo: 36,
+          maxMo: 71,
+          ageBadge: "3–5 yr",
+          desc: "Attempt spirometry as early as age 3 yr based on developmental readiness to detect exacerbations and track therapy response.",
+          source: "CFF Preschool Guidelines",
+          timelineStage: "preschool"
+        },
+        {
+          id: "abd_us",
+          title: "Abdominal Ultrasound (Liver & Spleen)",
+          category: "Imaging",
+          freq: "biennial",
+          minMo: 36,
+          maxMo: 215,
+          ageBadge: "3–17 yr",
+          desc: "Perform at least every 2 yr from age 3 yr (or at dx if >3 yr) through late adolescence to screen for CFHBI heterogeneity/coarseness.",
+          source: "CFF Hepatobiliary Consensus 2024",
+          timelineStage: "preschool"
+        },
+        {
+          id: "adult_abd_us",
+          title: "Baseline Adult Abdominal Ultrasound",
+          category: "Imaging",
+          freq: "once",
+          minMo: 216,
+          maxMo: 999,
+          ageBadge: "18+ yr",
+          desc: "Value in baseline screening for CFHBI in adults; optimal repeat interval if baseline is normal is undefined (q2y if CFHBI present).",
+          source: "CFF Hepatobiliary Consensus 2024",
+          timelineStage: "youngadult"
+        },
+        {
+          id: "quarterly_spiro",
+          title: "Routine Quarterly Spirometry (PFTs)",
+          category: "Pulmonary & Micro",
+          freq: "quarterly",
+          minMo: 72,
+          maxMo: 999,
+          ageBadge: "6+ yr",
+          desc: "Perform quarterly (4x/yr) spirometry at an accredited CF Care Center to track lung function trends and pulmonary exacerbations.",
+          source: "CFF Pediatric / Adult Care",
+          timelineStage: "school"
+        },
+        {
+          id: "annual_cxr",
+          title: "Annual Chest X-Ray",
+          category: "Imaging",
+          freq: "annual",
+          minMo: 72,
+          maxMo: 999,
+          ageBadge: "6+ yr",
+          desc: "Annual chest radiograph to monitor progression of CF lung disease; reserve chest CT for specific clinical indications.",
+          source: "CFF Primary Care Guide",
+          timelineStage: "school"
+        },
+        {
+          id: "abpa_ige",
+          title: "ABPA Screening — Total Serum IgE",
+          category: "Labs & Screening",
+          freq: "annual",
+          minMo: 72,
+          maxMo: 999,
+          ageBadge: "6+ yr",
+          desc: "Annual total serum IgE. If >500 IU/mL, test A. fumigatus specific IgE or SPT. If 200–500 IU/mL and symptomatic, repeat in 1–3 mo.",
+          source: "CFF ABPA Consensus",
+          timelineStage: "school"
+        },
+        {
+          id: "ped_dxa",
+          title: "DXA Bone Density Scan (If High-Risk Criteria)",
+          category: "GI / Bone / Preventive",
+          freq: "conditional",
+          minMo: 96,
+          maxMo: 215,
+          ageBadge: "8–17 yr (if risk)",
+          desc: "Order if <90% IBW, FEV1 <50% pred, glucocorticoids ≥5 mg/day for ≥90 days/yr, delayed puberty, or prior fracture. Report Z-scores.",
+          source: "CFF Bone Disease Guidelines",
+          timelineStage: "school"
+        },
+        {
+          id: "ogtt_cfrd",
+          title: "2-Hr 75 g OGTT (CFRD Screening)",
+          category: "Labs & Screening",
+          freq: "annual",
+          minMo: 120,
+          maxMo: 999,
+          ageBadge: "10+ yr",
+          desc: "Morning after 8-hr fast; 2-hr glucose ≥200 mg/dL diagnostic. Do not use HbA1c alone to rule out CFRD. Consider <10 yr if high-risk.",
+          source: "CFF CFRD Guidelines",
+          timelineStage: "preteen"
+        },
+        {
+          id: "cf_rise",
+          title: "CF R.I.S.E. Transition Readiness Checklists",
+          category: "Mental Health & Transition",
+          freq: "annual",
+          minMo: 120,
+          maxMo: 311,
+          ageBadge: "10–25 yr",
+          desc: "Annual self-care responsibility & knowledge assessment. Offer 1-on-1 visit time; set transfer timeline goal 2–3 yr before adult transfer.",
+          source: "CF R.I.S.E. Program",
+          timelineStage: "preteen"
+        },
+        {
+          id: "patient_mh",
+          title: "Patient Depression & Anxiety (PHQ-9 & GAD-7)",
+          category: "Mental Health & Transition",
+          freq: "annual",
+          minMo: 144,
+          maxMo: 999,
+          ageBadge: "12+ yr",
+          desc: "Screen annually using PHQ-9 and GAD-7. Follow stepped care for moderate (10–14) and severe (15+) scores; evaluate PHQ-9 Q9 suicidality.",
+          source: "CFF Depression & Anxiety Guidelines",
+          timelineStage: "adolescent"
+        },
+        {
+          id: "adult_dxa",
+          title: "DXA Bone Density Scan (All Adults)",
+          category: "GI / Bone / Preventive",
+          freq: "5yr",
+          minMo: 216,
+          maxMo: 999,
+          ageBadge: "18+ yr",
+          desc: "All adults should have DXA by age 18 yr. Repeat every 5 yr (score >−1), 2–4 yr (≤−1 to >−2), or annually (≤−2). T-scores ≥30 yr.",
+          source: "CFF Bone Disease Guidelines",
+          timelineStage: "youngadult"
+        },
+        {
+          id: "modulator_eye",
+          title: "Slit-Lamp Eye Exam (Cataract Monitoring)",
+          category: "Modulator / Conditional",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 215,
+          ageBadge: "<18 yr on modulator",
+          requires: "modulator",
+          desc: "Baseline and annual ophthalmologic slit-lamp exam for pediatric patients (<18 yr) on CFTR modulator therapy (non-congenital cataract risk).",
+          source: "Modulator Pediatric Monitoring",
+          timelineStage: "school"
+        },
+        {
+          id: "ntm_afb",
+          title: "NTM / AFB Sputum Culture",
+          category: "Modulator / Conditional",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 999,
+          ageBadge: "If expectorating",
+          requires: "expectorating",
+          desc: "Annual AFB culture for NTM in spontaneously expectorating patients. Do NOT use OP swabs for NTM. Pause azithromycin during active workup if positive.",
+          source: "CFF / ECFS NTM Guidelines",
+          timelineStage: "school"
+        },
+        {
+          id: "tx_lipid",
+          title: "Annual Lipid Profile (Post-Transplant)",
+          category: "Modulator / Conditional",
+          freq: "annual",
+          minMo: 0,
+          maxMo: 999,
+          ageBadge: "Post-transplant",
+          requires: "transplant",
+          desc: "Recommended annually for patients on immunosuppressive therapy post-transplant (also if obesity or family history of CAD).",
+          source: "CFF CFRD / Monitoring Guidelines",
+          timelineStage: "adult"
+        },
+        {
+          id: "crc_tx",
+          title: "Colonoscopy CRC Screening (Transplant)",
+          category: "GI / Bone / Preventive",
+          freq: "5yr",
+          minMo: 360,
+          maxMo: 999,
+          ageBadge: "30+ yr post-tx",
+          requires: "transplant",
+          desc: "Start within 2 yr of solid organ transplant (unless negative colonoscopy within past 5 yr), then every 5 yr (3 yr if adenomas). Intensive bowel prep.",
+          source: "CFF CRC Consensus Guidelines",
+          timelineStage: "adult"
+        },
+        {
+          id: "crc_std",
+          title: "Colonoscopy CRC Screening (Standard CF)",
+          category: "GI / Bone / Preventive",
+          freq: "5yr",
+          minMo: 480,
+          maxMo: 999,
+          ageBadge: "40+ yr",
+          desc: "Begin at age 40 yr, repeat every 5 yr (3 yr if adenomatous polyps). Requires intensive bowel prep (3–4 washes, min 1 L purgative/wash).",
+          source: "CFF CRC Consensus Guidelines",
+          timelineStage: "mature"
+        }
+      ];
+
+      // In-memory state only (zero localStorage / zero PHI persistence)
+      const state = {
+        activeTab: "checker",
+        years: 10,
+        months: 0,
+        modulator: true,
+        expectorating: false,
+        transplant: false,
+        category: "All",
+        search: "",
+        checked: new Set(),
+        openStages: new Set(["infant", "preschool", "school", "preteen", "adolescent"])
+      };
+
+      // Helpers
+      function totalMonths() {
+        return state.years * 12 + state.months;
+      }
+
+      function getStage(mo) {
+        return STAGES.find((s) => mo >= s.minMo && mo <= s.maxMo) || STAGES[STAGES.length - 1];
+      }
+
+      function formatAgeFromMonths(mo) {
+        const y = Math.floor(mo / 12);
+        const m = mo % 12;
+        if (y === 0) return m + " mo";
+        if (m === 0) return y + " yr";
+        return y + " yr " + m + " mo";
+      }
+
+      function passesContext(r) {
+        if (!r.requires) return true;
+        if (r.requires === "modulator") return state.modulator;
+        if (r.requires === "expectorating") return state.expectorating;
+        if (r.requires === "transplant") return state.transplant;
+        return true;
+      }
+
+      function passesFilters(r) {
+        if (state.category !== "All" && r.category !== state.category) return false;
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          const hay = (r.title + " " + r.desc + " " + r.category + " " + r.ageBadge + " " + r.source).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildReminderCard(r, isUpcoming) {
+        const checked = state.checked.has(r.id);
+        const cls = [
+          "r-card",
+          "freq-" + r.freq,
+          isUpcoming ? "upcoming" : "",
+          checked && !isUpcoming ? "checked" : ""
+        ].filter(Boolean).join(" ");
+
+        const checkboxHtml = isUpcoming
+          ? `<div style="width:20px;flex-shrink:0;text-align:center;color:#94a3b8;font-size:0.9rem;margin-top:2px;" title="Upcoming">→</div>`
+          : `<input type="checkbox" class="r-check" data-check-id="${escapeHtml(r.id)}" ${checked ? "checked" : ""} aria-label="Mark ${escapeHtml(r.title)} reviewed" />`;
+
+        return `
+          <article class="${cls}">
+            ${checkboxHtml}
+            <div class="r-body">
+              <div class="r-top">
+                <span class="badge badge-${escapeHtml(r.freq)}">${escapeHtml(FREQ_LABEL[r.freq] || r.freq)}</span>
+                <span class="badge badge-cat">${escapeHtml(r.category)}</span>
+                <span class="badge badge-age">${escapeHtml(r.ageBadge)}</span>
+              </div>
+              <h3 class="r-title">${escapeHtml(r.title)}</h3>
+              <p class="r-desc">${escapeHtml(r.desc)}</p>
+              <div class="r-foot">
+                <span>${escapeHtml(r.source)}</span>
+                ${isUpcoming ? `<span>Unlocks at <strong>${escapeHtml(formatAgeFromMonths(r.minMo))}</strong></span>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCatChips() {
+        const wrap = document.getElementById("catChips");
+        wrap.innerHTML = CATEGORIES.map((c) => {
+          const active = state.category === c ? "active" : "";
+          return `<button type="button" class="cat-chip ${active}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`;
+        }).join("");
+      }
+
+      function renderChecker() {
+        const mo = totalMonths();
+        const stage = getStage(mo);
+        document.getElementById("stageReadout").textContent = stage.name + " (" + stage.label + ")";
+        document.getElementById("activeAgeHeading").textContent = formatAgeFromMonths(mo);
+
+        // Update preset chip highlight
+        document.querySelectorAll(".preset-chip").forEach((btn) => {
+          const py = Number(btn.dataset.yr);
+          const pm = Number(btn.dataset.mo);
+          btn.classList.toggle("active", py === state.years && pm === state.months);
+        });
+
+        // Toggle visual rows
+        document.getElementById("rowModulator").classList.toggle("on", state.modulator);
+        document.getElementById("rowExpectorating").classList.toggle("on", state.expectorating);
+        document.getElementById("rowTransplant").classList.toggle("on", state.transplant);
+
+        // Active items matching age + context (unfiltered for KPIs)
+        const allActive = REMINDERS
+          .filter((r) => mo >= r.minMo && mo <= r.maxMo && passesContext(r))
+          .sort((a, b) => (FREQ_ORDER[a.freq] || 9) - (FREQ_ORDER[b.freq] || 9) || a.title.localeCompare(b.title));
+
+        const filteredActive = allActive.filter(passesFilters);
+
+        // Upcoming milestones matching context
+        const upcomingPool = REMINDERS
+          .filter((r) => r.minMo > mo && passesContext(r))
+          .sort((a, b) => a.minMo - b.minMo || a.title.localeCompare(b.title));
+
+        const nextMilestoneMo = upcomingPool.length ? upcomingPool[0].minMo : null;
+        const upcomingToShow = upcomingPool.slice(0, 6);
+
+        // Update KPIs
+        const reviewedCount = allActive.filter((r) => state.checked.has(r.id)).length;
+        document.getElementById("kpiActive").textContent = String(allActive.length);
+        document.getElementById("kpiCheckedSub").textContent = reviewedCount + " reviewed this session";
+        document.getElementById("kpiQuarterly").textContent = String(allActive.filter((r) => r.freq === "quarterly").length);
+        document.getElementById("kpiAnnual").textContent = String(allActive.filter((r) => r.freq === "annual").length);
+        if (nextMilestoneMo !== null) {
+          document.getElementById("kpiNextAge").textContent = formatAgeFromMonths(nextMilestoneMo);
+          const nextTitle = upcomingPool[0].title.split("(")[0].trim();
+          document.getElementById("kpiNextLabel").textContent = nextTitle.length > 26 ? nextTitle.slice(0, 24) + "…" : nextTitle;
+        } else {
+          document.getElementById("kpiNextAge").textContent = "Max";
+          document.getElementById("kpiNextLabel").textContent = "All milestones unlocked";
+        }
+
+        // Render active grid
+        document.getElementById("activeCountMeta").textContent =
+          filteredActive.length + (filteredActive.length === 1 ? " item shown" : " items shown");
+
+        const activeGrid = document.getElementById("activeGrid");
+        if (filteredActive.length === 0) {
+          activeGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No active reminders match your current filter or search. Try clearing the search or switching category to <strong>All</strong>.</div>`;
+        } else {
+          activeGrid.innerHTML = filteredActive.map((r) => buildReminderCard(r, false)).join("");
+        }
+
+        // Render upcoming grid
+        const upcomingGrid = document.getElementById("upcomingGrid");
+        if (upcomingToShow.length === 0) {
+          upcomingGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">All age-based CFF screening milestones are unlocked for this age and context.</div>`;
+        } else {
+          upcomingGrid.innerHTML = upcomingToShow.map((r) => buildReminderCard(r, true)).join("");
+        }
+      }
+
+      function renderTimeline() {
+        const jumps = document.getElementById("stageJumps");
+        jumps.innerHTML = STAGES.map((s) =>
+          `<button type="button" class="stage-jump" data-jump="${escapeHtml(s.id)}">${escapeHtml(s.label)} · ${escapeHtml(s.name)}</button>`
+        ).join("");
+
+        const container = document.getElementById("timelineContainer");
+        container.innerHTML = STAGES.map((s) => {
+          const items = REMINDERS.filter((r) => r.timelineStage === s.id);
+          const isOpen = state.openStages.has(s.id);
+          return `
+            <div class="stage-card ${isOpen ? "open" : ""}" id="stage-${escapeHtml(s.id)}">
+              <button type="button" class="stage-header" data-toggle-stage="${escapeHtml(s.id)}" aria-expanded="${isOpen}">
+                <span class="stage-title-wrap">
+                  <span class="stage-pill">${escapeHtml(s.label)}</span>
+                  <span class="stage-name">${escapeHtml(s.name)}</span>
+                </span>
+                <span class="stage-count">${items.length} unlocked ${isOpen ? "▾" : "▸"}</span>
+              </button>
+              <div class="stage-body">
+                <div class="stage-actions">
+                  <button type="button" class="btn-outline" data-load-age="${s.sampleYr}:${s.sampleMo}">
+                    Open ${escapeHtml(s.sampleYr > 0 ? s.sampleYr + " yr" : s.sampleMo + " mo")} in Age Checker →
+                  </button>
+                </div>
+                <div class="stage-list">
+                  ${items.map((r) => `
+                    <div class="stage-item">
+                      <div class="r-top">
+                        <span class="badge badge-${escapeHtml(r.freq)}">${escapeHtml(FREQ_LABEL[r.freq] || r.freq)}</span>
+                        <span class="badge badge-age">${escapeHtml(r.ageBadge)}</span>
+                      </div>
+                      <div class="r-title" style="font-size:0.87rem;">${escapeHtml(r.title)}</div>
+                      <div class="r-desc" style="font-size:0.78rem;">${escapeHtml(r.desc)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".view").forEach((v) => {
+          v.classList.toggle("active", v.id === "view-" + tabId);
+        });
+      }
+
+      function setAge(yr, mo) {
+        const clampedYr = Math.max(0, Math.min(80, Math.round(Number(yr) || 0)));
+        const clampedMo = Math.max(0, Math.min(11, Math.round(Number(mo) || 0)));
+        state.years = clampedYr;
+        state.months = clampedMo;
+        document.getElementById("ageYears").value = String(clampedYr);
+        document.getElementById("ageMonths").value = String(clampedMo);
+        renderChecker();
+      }
+
+      // Wire events
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("ageYears").addEventListener("input", (e) => {
+        state.years = Math.max(0, Math.min(80, parseInt(e.target.value, 10) || 0));
+        renderChecker();
+      });
+      document.getElementById("ageMonths").addEventListener("input", (e) => {
+        state.months = Math.max(0, Math.min(11, parseInt(e.target.value, 10) || 0));
+        renderChecker();
+      });
+
+      document.getElementById("yrDown").addEventListener("click", () => setAge(state.years - 1, state.months));
+      document.getElementById("yrUp").addEventListener("click", () => setAge(state.years + 1, state.months));
+      document.getElementById("moDown").addEventListener("click", () => {
+        if (state.months === 0 && state.years > 0) setAge(state.years - 1, 11);
+        else setAge(state.years, state.months - 1);
+      });
+      document.getElementById("moUp").addEventListener("click", () => {
+        if (state.months === 11 && state.years < 80) setAge(state.years + 1, 0);
+        else setAge(state.years, state.months + 1);
+      });
+
+      document.getElementById("presetChips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-chip");
+        if (!btn) return;
+        setAge(btn.dataset.yr, btn.dataset.mo);
+      });
+
+      document.getElementById("ctxModulator").addEventListener("change", (e) => {
+        state.modulator = e.target.checked;
+        renderChecker();
+      });
+      document.getElementById("ctxExpectorating").addEventListener("change", (e) => {
+        state.expectorating = e.target.checked;
+        renderChecker();
+      });
+      document.getElementById("ctxTransplant").addEventListener("change", (e) => {
+        state.transplant = e.target.checked;
+        renderChecker();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderChecker();
+      });
+
+      document.getElementById("resetChecksBtn").addEventListener("click", () => {
+        state.checked.clear();
+        renderChecker();
+      });
+
+      document.getElementById("catChips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-chip");
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderCatChips();
+        renderChecker();
+      });
+
+      document.getElementById("activeGrid").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-check-id");
+        if (!id) return;
+        if (e.target.checked) state.checked.add(id);
+        else state.checked.delete(id);
+        renderChecker();
+      });
+
+      document.getElementById("stageJumps").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-jump]");
+        if (!btn) return;
+        const id = btn.dataset.jump;
+        state.openStages.add(id);
+        renderTimeline();
+        const el = document.getElementById("stage-" + id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("timelineContainer").addEventListener("click", (e) => {
+        const loadBtn = e.target.closest("[data-load-age]");
+        if (loadBtn) {
+          const parts = loadBtn.dataset.loadAge.split(":");
+          setAge(parts[0], parts[1]);
+          switchTab("checker");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const hdr = e.target.closest("[data-toggle-stage]");
+        if (!hdr) return;
+        const id = hdr.dataset.toggleStage;
+        if (state.openStages.has(id)) state.openStages.delete(id);
+        else state.openStages.add(id);
+        renderTimeline();
+      });
+
+      // Init
+      renderCatChips();
+      renderChecker();
+      renderTimeline();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CF Nutrition" />
+  <meta name="theme-color" content="#6d28d9" />
+  <title>CF Nutrition, Feeding, DAW &amp; PERT Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Cpath d='M18 40l9-10 8 7 11-15' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%236d28d9'/%3E%3Cpath d='M48 116l26-30 24 20 34-44' fill='none' stroke='%23ffffff' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f3ff;
+      color: #1e1b4b;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #ddd6fe;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #6d28d9; color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; margin: 0; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 11.5px; color: #64748b; margin: 0; }
+    .offline-pill {
+      display: inline-flex; align-items: center;
+      font-size: 10px; font-weight: 700;
+      color: #5b21b6; background: #ede9fe; border: 1px solid #c4b5fd;
+      padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      gap: 2px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .tab-btn.active {
+      background: #6d28d9;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(109, 40, 217, 0.25);
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 18px 16px 36px; }
+    .stack > * + * { margin-top: 16px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px 18px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .header-inner, .container { padding-left: 24px; padding-right: 24px; }
+      .brand-title { font-size: 18px; }
+    }
+
+    .panel-title { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0; }
+    .card-head {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .field-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 680px) {
+      .field-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .field-label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; color: #475569; margin-bottom: 4px;
+    }
+    input[type="number"], input[type="date"], select {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid #cbd5e1; font-size: 13.5px; color: #0f172a;
+      background: #fff; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15); }
+
+    .unit-toggle {
+      display: inline-flex; background: #f1f5f9; padding: 3px;
+      border-radius: 7px; border: 1px solid #e2e8f0;
+    }
+    .unit-btn {
+      border: none; background: transparent; padding: 4px 9px; border-radius: 5px;
+      font-size: 11.5px; font-weight: 700; color: #475569; cursor: pointer;
+    }
+    .unit-btn.active { background: #6d28d9; color: #fff; }
+
+    .status-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .status-opt {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-family: inherit;
+    }
+    .status-opt:hover { border-color: #a78bfa; background: #faf5ff; }
+    .status-opt.active {
+      border-color: #6d28d9;
+      background: #ede9fe;
+    }
+    .status-opt-title { font-size: 13px; font-weight: 700; color: #0f172a; display: block; }
+    .status-opt.active .status-opt-title { color: #4c1d95; }
+    .status-opt-sub { font-size: 11.5px; color: #64748b; display: block; margin-top: 1px; }
+
+    .metric-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .metric-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .metric-val { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.2; margin-top: 2px; }
+    .metric-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+    .result-box {
+      border-radius: 10px; padding: 14px 16px; color: #fff;
+      background: linear-gradient(95deg, #5b21b6, #7c3aed);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .result-box.status-low { background: linear-gradient(95deg, #b45309, #d97706); }
+    .result-box.status-ok { background: linear-gradient(95deg, #065f46, #059669); }
+    .result-box.status-high { background: linear-gradient(95deg, #075985, #0284c7); }
+    .result-box.status-warn { background: linear-gradient(95deg, #c2410c, #ea580c); }
+    .result-box.status-danger { background: linear-gradient(95deg, #991b1b, #dc2626); }
+    .result-box.status-neutral { background: linear-gradient(95deg, #334155, #475569); }
+    .res-kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+    .res-val { font-size: 26px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .res-sub { font-size: 12px; opacity: 0.92; margin-top: 3px; }
+    .status-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.22); color: #fff;
+    }
+
+    .callout {
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+    }
+    .callout.ps-note { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+    .callout.warn-note { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .callout.danger-note { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      color: #5b21b6; background: #ede9fe; border: 1px solid #c4b5fd;
+      border-radius: 7px; padding: 6px 11px; cursor: pointer;
+    }
+    .action-btn:hover { background: #ddd6fe; }
+    .link-btn {
+      background: none; border: none; color: #6d28d9; font-size: 12px;
+      font-weight: 600; text-decoration: underline; cursor: pointer; padding: 2px 4px;
+    }
+
+    table.ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.ref-table th {
+      text-align: left; padding: 9px 12px; background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em; color: #475569;
+    }
+    table.ref-table td {
+      padding: 10px 12px; border-bottom: 1px solid #e2e8f0; color: #1e293b;
+    }
+    table.ref-table tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    table.ref-table tbody tr:hover { background: #f5f3ff; }
+    table.ref-table tbody tr.selected {
+      background: #ede9fe; font-weight: 600; color: #4c1d95;
+    }
+    table.ref-table tbody tr:last-child td { border-bottom: none; }
+
+    ul.clean-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #334155; }
+    ul.clean-list li + li { margin-top: 5px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #1e1b4b; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .hidden { display: none !important; }
+    .hint { font-size: 11.5px; color: #64748b; margin: 0; }
+    .span-2 { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 3 7-9" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CF Nutrition, Feeding &amp; PERT <span class="offline-pill">Offline-Ready</span></h1>
+          <p class="brand-sub">DAW Gain, Infant Feeding, BMI, PERT &amp; Vitamin Levels</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Calculator sections">
+        <button type="button" class="tab-btn active" data-tab="daw">Feeding &amp; DAW</button>
+        <button type="button" class="tab-btn" data-tab="pert">BMI &amp; PERT</button>
+        <button type="button" class="tab-btn" data-tab="vit">Vitamins</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: INFANT FEEDING & DAW -->
+    <div id="panel-daw" class="stack">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Daily Average Weight Gain (DAW) Calculator</h2>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="unit-toggle" aria-label="DAW weight unit">
+              <button type="button" class="unit-btn daw-unit-btn active" data-unit="kg">kg</button>
+              <button type="button" class="unit-btn daw-unit-btn" data-unit="g">g</button>
+            </div>
+            <button type="button" id="btn-clear-daw" class="link-btn">Clear</button>
+          </div>
+        </div>
+        <div class="card-pad stack">
+          <div class="field-grid">
+            <div class="span-2">
+              <label class="field-label" for="inp-age">Age Band (for target DAW)</label>
+              <select id="inp-age">
+                <option value="1-3">1 month to 3 months (25–30 g/day)</option>
+                <option value="3-6" selected>3 months to 6 months (20–25 g/day)</option>
+                <option value="6-9">6 months to 9 months (15–20 g/day)</option>
+                <option value="9-12">9 months to 12 months (10–15 g/day)</option>
+                <option value="12-24">12 months to 24 months (5–10 g/day)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inp-prev-date">Last Weight Date</label>
+              <input type="date" id="inp-prev-date" />
+            </div>
+            <div>
+              <label class="field-label" for="inp-prev">Last Weight (<span class="daw-unit-label">kg</span>)</label>
+              <input type="number" id="inp-prev" min="0" step="0.01" placeholder="e.g., 5.20" value="5.20" />
+            </div>
+            <div>
+              <label class="field-label" for="inp-curr-date">Today&rsquo;s / Current Weight Date</label>
+              <input type="date" id="inp-curr-date" />
+            </div>
+            <div>
+              <label class="field-label" for="inp-curr">Today&rsquo;s / Current Weight (<span class="daw-unit-label">kg</span>)</label>
+              <input type="number" id="inp-curr" min="0" step="0.01" placeholder="e.g., 5.52" value="5.52" />
+            </div>
+          </div>
+
+          <div id="result-box" class="result-box status-ok">
+            <div>
+              <div class="res-kicker">Calculated DAW</div>
+              <div id="res-val" class="res-val">22.9 g/day</div>
+              <div id="res-sub" class="res-sub">Total change: +320 g over 14 days &middot; Target: 20–25 g/day</div>
+            </div>
+            <span id="res-status" class="status-chip">Within Target</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <p class="hint" id="note-preview" style="font-style:italic;"></p>
+            <button type="button" id="btn-copy-daw" class="action-btn">Copy One-Line Note</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="panel-title">Infant Feeding</h2>
+            <span class="hint">Tap a row to highlight</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="ref-table" id="tbl-feeding">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Average Frequency</th>
+                  <th>Avg Amount / Feed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-feed="nb-1"><td>Newborn to 1 month</td><td>Every 3 hours including nights</td><td>1–3 oz per feed</td></tr>
+                <tr data-feed="1-3"><td>1 month to 3 months</td><td>Every 3–4 hours including nights</td><td>2–5 oz per feed</td></tr>
+                <tr data-feed="3-4"><td>3 months to 4 months</td><td>Every 4 hours including 1 nighttime feeding</td><td>5–7 oz per feed</td></tr>
+                <tr data-feed="4-8"><td>4 months to 8 months</td><td>4–6&times;/day, night feeding prn</td><td>6–8 oz per feed</td></tr>
+                <tr data-feed="8-12"><td>8 months to 12 months</td><td>4&times;/day, no nighttime feeding</td><td>8 oz per feed</td></tr>
+                <tr data-feed="12-18"><td>12 months to 18 months</td><td>3–4&times;/day, no nighttime feeding</td><td>6–8 oz per feed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="panel-title">DAW Target Ranges</h2>
+            <span class="hint">Syncs with calculator</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="ref-table" id="tbl-daw">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Gain (grams / day)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-daw="1-3"><td>1 month to 3 months</td><td>25–30 g</td></tr>
+                <tr data-daw="3-6" class="selected"><td>3 months to 6 months</td><td>20–25 g</td></tr>
+                <tr data-daw="6-9"><td>6 months to 9 months</td><td>15–20 g</td></tr>
+                <tr data-daw="9-12"><td>9 months to 12 months</td><td>10–15 g</td></tr>
+                <tr data-daw="12-24"><td>12 months to 24 months</td><td>5–10 g</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: ANTHROPOMETRICS (HT, WT, BMI) & PERT -->
+    <div id="panel-pert" class="stack hidden">
+      <!-- Anthropometrics Card -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Growth &amp; BMI (Ht, Wt, BMI)</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="unit-toggle" aria-label="Weight unit">
+              <button type="button" class="unit-btn wt-unit-btn active" data-wt="kg">kg</button>
+              <button type="button" class="unit-btn wt-unit-btn" data-wt="lb">lb</button>
+            </div>
+            <div class="unit-toggle" aria-label="Height unit">
+              <button type="button" class="unit-btn ht-unit-btn active" data-ht="cm">cm</button>
+              <button type="button" class="unit-btn ht-unit-btn" data-ht="in">in</button>
+            </div>
+            <button type="button" id="btn-clear-pert" class="link-btn">Clear</button>
+          </div>
+        </div>
+        <div class="card-pad stack">
+          <div class="field-grid-4">
+            <div>
+              <label class="field-label" for="pert-age">Age Group</label>
+              <select id="pert-age">
+                <option value="infant">&lt;12 months (Infant)</option>
+                <option value="toddler">1 to &lt;4 years</option>
+                <option value="child" selected>&ge;4 years / Adult</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="pert-wt">Weight (<span id="pert-wt-label">kg</span>)</label>
+              <input type="number" id="pert-wt" min="0" step="0.1" value="25.0" placeholder="e.g., 25.0" />
+            </div>
+            <div>
+              <label class="field-label" for="pert-ht">Height / Length (<span id="pert-ht-label">cm</span>)</label>
+              <input type="number" id="pert-ht" min="0" step="0.1" value="124.0" placeholder="e.g., 124.0" />
+            </div>
+            <div>
+              <div class="metric-card" style="padding:7px 11px;height:100%;display:flex;flex-direction:column;justify-content:center;">
+                <div class="metric-label">BMI</div>
+                <div id="bmi-val" style="font-size:18px;font-weight:800;color:#4c1d95;line-height:1.15;">16.3 kg/m&sup2;</div>
+              </div>
+            </div>
+          </div>
+          <p id="bmi-note" class="hint hidden"></p>
+        </div>
+      </section>
+
+      <!-- PERT Card -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Pancreatic Enzyme Replacement Therapy (PERT)</h2>
+          <span class="hint">CFF Consensus Ranges</span>
+        </div>
+        <div class="card-pad stack">
+          <div>
+            <span class="field-label">Pancreatic Status</span>
+            <div class="status-toggle">
+              <button type="button" class="status-opt active" data-pi="pi">
+                <span class="status-opt-title">Pancreatic Insufficient (On PERT)</span>
+                <span class="status-opt-sub">Takes enzymes with meals/snacks/feeds</span>
+              </button>
+              <button type="button" class="status-opt" data-pi="ps">
+                <span class="status-opt-title">Pancreatic Sufficient (No Enzymes)</span>
+                <span class="status-opt-sub">Does not take PERT</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shown when Pancreatic Sufficient -->
+          <div id="ps-panel" class="callout ps-note hidden">
+            <strong>Pancreatic sufficient — not on PERT.</strong> Not everyone with CF requires enzymes. Monitor growth, fat-soluble vitamins, and GI symptoms; re-check fecal elastase if malabsorption symptoms or unexplained poor growth develop (PERT is generally initiated for fecal elastase &lt;200 &mu;g/g or objective fat malabsorption).
+          </div>
+
+          <!-- Shown when Pancreatic Insufficient -->
+          <div id="pi-panel" class="stack">
+            <div class="field-grid">
+              <div>
+                <label class="field-label" for="pert-product">PERT Product &amp; Strength</label>
+                <select id="pert-product">
+                  <optgroup label="Creon (delayed-release)">
+                    <option value="Creon|3000">Creon 3,000 lipase units</option>
+                    <option value="Creon|6000">Creon 6,000 lipase units</option>
+                    <option value="Creon|12000" selected>Creon 12,000 lipase units</option>
+                    <option value="Creon|24000">Creon 24,000 lipase units</option>
+                    <option value="Creon|36000">Creon 36,000 lipase units</option>
+                  </optgroup>
+                  <optgroup label="Zenpep (delayed-release)">
+                    <option value="Zenpep|3000">Zenpep 3,000 lipase units</option>
+                    <option value="Zenpep|5000">Zenpep 5,000 lipase units</option>
+                    <option value="Zenpep|10000">Zenpep 10,000 lipase units</option>
+                    <option value="Zenpep|15000">Zenpep 15,000 lipase units</option>
+                    <option value="Zenpep|20000">Zenpep 20,000 lipase units</option>
+                    <option value="Zenpep|25000">Zenpep 25,000 lipase units</option>
+                    <option value="Zenpep|40000">Zenpep 40,000 lipase units</option>
+                    <option value="Zenpep|60000">Zenpep 60,000 lipase units</option>
+                  </optgroup>
+                  <optgroup label="Pancreaze (delayed-release)">
+                    <option value="Pancreaze|2600">Pancreaze 2,600 lipase units</option>
+                    <option value="Pancreaze|4200">Pancreaze 4,200 lipase units</option>
+                    <option value="Pancreaze|10500">Pancreaze 10,500 lipase units</option>
+                    <option value="Pancreaze|16800">Pancreaze 16,800 lipase units</option>
+                    <option value="Pancreaze|21000">Pancreaze 21,000 lipase units</option>
+                    <option value="Pancreaze|37000">Pancreaze 37,000 lipase units</option>
+                  </optgroup>
+                  <optgroup label="Pertzye (delayed-release)">
+                    <option value="Pertzye|4000">Pertzye 4,000 lipase units</option>
+                    <option value="Pertzye|8000">Pertzye 8,000 lipase units</option>
+                    <option value="Pertzye|16000">Pertzye 16,000 lipase units</option>
+                    <option value="Pertzye|24000">Pertzye 24,000 lipase units</option>
+                  </optgroup>
+                  <optgroup label="Viokace (non-enteric tablet)">
+                    <option value="Viokace|10440">Viokace 10,440 lipase units</option>
+                    <option value="Viokace|20880">Viokace 20,880 lipase units</option>
+                  </optgroup>
+                  <option value="Custom|custom">Custom lipase units / capsule</option>
+                </select>
+              </div>
+              <div id="custom-strength-wrap" class="hidden">
+                <label class="field-label" for="pert-custom-u">Custom Lipase Units / Cap</label>
+                <input type="number" id="pert-custom-u" min="0" step="100" value="10000" placeholder="e.g., 10000" />
+              </div>
+              <div>
+                <label class="field-label" id="lbl-caps-meal" for="pert-caps-meal">Capsules per Meal</label>
+                <input type="number" id="pert-caps-meal" min="0" step="0.5" value="3" placeholder="e.g., 3" />
+              </div>
+              <div>
+                <label class="field-label" id="lbl-caps-snack" for="pert-caps-snack">Capsules per Snack</label>
+                <input type="number" id="pert-caps-snack" min="0" step="0.5" value="1" placeholder="e.g., 1" />
+              </div>
+              <div>
+                <label class="field-label" id="lbl-meals-day" for="pert-meals-day">Meals / Day</label>
+                <input type="number" id="pert-meals-day" min="0" step="1" value="3" />
+              </div>
+              <div>
+                <label class="field-label" id="lbl-snacks-day" for="pert-snacks-day">Snacks / Day</label>
+                <input type="number" id="pert-snacks-day" min="0" step="1" value="2" />
+              </div>
+            </div>
+
+            <div id="pert-result-box" class="result-box status-ok">
+              <div>
+                <div class="res-kicker" id="pert-res-kicker">Lipase Units / kg / Meal (meals only — snacks excluded)</div>
+                <div id="pert-res-val" class="res-val">1,440 U/kg/meal</div>
+                <div id="pert-res-sub" class="res-sub">36,000 units/meal &middot; Target: 500–2,500 U/kg/meal</div>
+              </div>
+              <span id="pert-res-status" class="status-chip">Within CFF Range</span>
+            </div>
+
+            <div class="grid-3">
+              <div class="metric-card">
+                <div class="metric-label" id="m-snack-lbl">Snack Dose</div>
+                <div id="m-snack-val" class="metric-val">480 U/kg</div>
+                <div id="m-snack-sub" class="metric-sub">12,000 units/snack (target 250–1,250)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Total Daily Lipase</div>
+                <div id="m-day-val" class="metric-val">5,280 U/kg/d</div>
+                <div id="m-day-sub" class="metric-sub">132,000 units/day (max &le;10,000 U/kg/d)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Weight-Based Guide</div>
+                <div id="m-guide-val" class="metric-val">12.5–62.5k</div>
+                <div id="m-guide-sub" class="metric-sub">units/meal (500–2,500 U/kg)</div>
+              </div>
+            </div>
+
+            <div id="pert-alert" class="callout hidden"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid #f1f5f9;">
+            <p class="hint" id="pert-note-preview" style="font-style:italic;max-width:740px;"></p>
+            <button type="button" id="btn-copy-pert" class="action-btn">Copy One-Line Note</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact CFF Reference -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">CFF PERT Dosing &amp; Safety Quick Reference</h2>
+        </div>
+        <div class="card-pad grid-2" style="gap:14px;">
+          <ul class="clean-list">
+            <li><strong>Infants (&lt;12 mo):</strong> 2,000–4,000 lipase units per 120 mL formula or breastfeed (initiate 2,000–5,000 units/feed; max 2,500 U/kg/feed and 10,000 U/kg/day).</li>
+            <li><strong>1–4 years:</strong> Start 1,000 U/kg/meal; titrate to 500–2,500 U/kg/meal.</li>
+            <li><strong>&ge;4 years &amp; Adults:</strong> Start 500 U/kg/meal; titrate to 500–2,500 U/kg/meal; snacks = half of meal dose (250–1,250 U/kg/snack).</li>
+            <li><strong>Fat-based alternative:</strong> 500–4,000 U/g fat ingested (mean ~1,800 U/g fat).</li>
+          </ul>
+          <ul class="clean-list">
+            <li><strong>Safety ceiling:</strong> Doses &gt;2,500 U/kg/meal, &gt;10,000 U/kg/day, or &gt;4,000 U/g fat warrant further investigation; &gt;6,000 U/kg/meal is associated with <strong>fibrosing colonopathy</strong>.</li>
+            <li><strong>Administration:</strong> Give at start of meal/feed. Do not crush or chew enteric-coated capsules. If opened, sprinkle on small amount of acidic food (e.g., applesauce) &mdash; do not mix directly into formula/milk.</li>
+            <li><strong>Brands:</strong> Do not substitute non-proprietary/generic PERT for prescribed brand.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: FAT-SOLUBLE VITAMINS & LEVELS -->
+    <div id="panel-vit" class="stack hidden">
+      <!-- Interactive 25(OH)D Level Checker -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Vitamin D &mdash; 25(OH)D Quick Checker &amp; D3 Stepwise Guide</h2>
+          <span class="hint">CFF Guidelines</span>
+        </div>
+        <div class="card-pad stack">
+          <div class="field-grid">
+            <div>
+              <label class="field-label" for="vit-age">Age Group</label>
+              <select id="vit-age">
+                <option value="infant">&lt;12 months</option>
+                <option value="child" selected>12 months to 10 years</option>
+                <option value="teen">&gt;10 years / Adult</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="vit-d-val">Serum 25(OH)D (ng/mL)</label>
+              <input type="number" id="vit-d-val" min="0" step="1" value="24" placeholder="e.g., 24" />
+            </div>
+          </div>
+
+          <div id="vit-d-box" class="result-box status-low">
+            <div>
+              <div class="res-kicker">25(OH)D Status</div>
+              <div id="vit-d-status-val" class="res-val">24 ng/mL &middot; Insufficient</div>
+              <div id="vit-d-sub" class="res-sub">CFF goal: &ge;30 ng/mL (75 nmol/L). Check adherence; consider stepwise D3 increase to 1,600–3,000 IU/day.</div>
+            </div>
+            <span id="vit-d-chip" class="status-chip">Below Goal</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="metric-card">
+              <div class="metric-label">Starting D3 Dose</div>
+              <div id="vit-d-start" class="metric-val">800–1,000 IU</div>
+              <div class="metric-sub">daily cholecalciferol</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">First Increase</div>
+              <div id="vit-d-inc" class="metric-val">1,600–3,000 IU</div>
+              <div class="metric-sub">recheck in 3 months</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Max Daily D3</div>
+              <div id="vit-d-max" class="metric-val">4,000 IU</div>
+              <div class="metric-sub">refer to endocrine if &lt;30 after 3 mo</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid #f1f5f9;">
+            <p class="hint" id="vit-note-preview" style="font-style:italic;"></p>
+            <button type="button" id="btn-copy-vit" class="action-btn">Copy One-Line Note</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vitamin Levels & Lab Monitoring Table -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Fat-Soluble Vitamin Levels &amp; Lab Monitoring (A, D, E, K)</h2>
+          <span class="hint">Infants: ~2 mo post-start, then annually</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Vitamin</th>
+                <th>Lab to Order</th>
+                <th>Target / Key Cutoffs</th>
+                <th>Clinical Caveats &amp; Recheck Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vitamin A</strong></td>
+                <td>Serum retinol</td>
+                <td>Use lab age-specific range</td>
+                <td><strong>Negative acute-phase reactant</strong> (falsely low during illness); ideally fasting. Interpret w/ RBP in liver disease. Check zinc if persistently low. Excess risks liver/bone toxicity.</td>
+              </tr>
+              <tr>
+                <td><strong>Vitamin D</strong></td>
+                <td>Serum 25(OH)D<br><span class="hint">(do not use 1,25(OH)2D)</span></td>
+                <td><strong>&ge;30 ng/mL</strong> (75 nmol/L)<br><span class="hint">&lt;20 deficient &middot; 20–29 insufficient &middot; 30–50 optimal &middot; &le;100 max</span></td>
+                <td><strong>Prefer end of winter</strong> for annual screen. Recheck <strong>3 months</strong> after dose change. Negative acute-phase reactant; use D3 (cholecalciferol).</td>
+              </tr>
+              <tr>
+                <td><strong>Vitamin E</strong></td>
+                <td>Serum &alpha;-tocopherol</td>
+                <td>Use lab age-specific range</td>
+                <td>May be falsely low during pulmonary exacerbations. Lipid abnormalities can affect serum level.</td>
+              </tr>
+              <tr>
+                <td><strong>Vitamin K</strong></td>
+                <td>PT/INR <span class="hint">(or PIVKA-II / uc-OC)</span></td>
+                <td>Normal PT/INR</td>
+                <td>Direct serum vitamin K does not reflect stores. PT/INR is late/nonspecific; PIVKA-II or uc-OC is more sensitive for early deficiency.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Typical Daily Dosing Reference -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="panel-title">Typical Daily CF-Specific Vitamin Dosing (IU or mg / day)</h2>
+          <span class="hint">Give with fat-containing meal &amp; PERT</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Age</th>
+                <th>Vitamin A (retinol)</th>
+                <th>Vitamin D3</th>
+                <th>Vitamin E</th>
+                <th>Vitamin K</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Infants (&lt;12 mo)</strong></td><td>1,500 IU</td><td>400–500 IU</td><td>40–50 IU</td><td>0.3–0.5 mg</td></tr>
+              <tr><td><strong>Toddlers (1–3 yrs)</strong></td><td>5,000 IU</td><td>800–1,000 IU</td><td>80–150 IU</td><td>0.3–0.5 mg</td></tr>
+              <tr><td><strong>4–8 years</strong></td><td>5,000–10,000 IU</td><td>800–1,000 IU</td><td>100–200 IU</td><td>0.3–0.5 mg</td></tr>
+              <tr><td><strong>&gt;8–10 years</strong></td><td>10,000 IU</td><td>800–1,000 IU</td><td>200–400 IU</td><td>0.3–0.5 mg</td></tr>
+              <tr><td><strong>&gt;10 years / Adult</strong></td><td>10,000 IU</td><td>800–2,000 IU</td><td>200–400 IU</td><td>0.3–0.5 mg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="hint" style="text-align:center;margin-top:16px;">
+      Infant Feeding &amp; DAW tables transcribed from your clinic sheet; PERT ranges reflect CFF consensus guidelines. For clinical reference only; no patient data is stored or sent anywhere.
+    </p>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DAW_TARGETS = {
+      '1-3': { min: 25, max: 30, label: '1–3 mo' },
+      '3-6': { min: 20, max: 25, label: '3–6 mo' },
+      '6-9': { min: 15, max: 20, label: '6–9 mo' },
+      '9-12': { min: 10, max: 15, label: '9–12 mo' },
+      '12-24': { min: 5, max: 10, label: '12–24 mo' }
+    };
+
+    let dawUnit = 'kg';
+    let pertWtUnit = 'kg';
+    let pertHtUnit = 'cm';
+    let isPI = true;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyText(txt, label) {
+      if (!txt) { showToast('Nothing to copy yet'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          () => showToast(label || 'Copied'),
+          () => fallbackCopy(txt, label)
+        );
+      } else {
+        fallbackCopy(txt, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label || 'Copied'); }
+      catch (e) { showToast('Select text to copy'); }
+      document.body.removeChild(ta);
+    }
+
+    function fmtNum(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtK(n) {
+      if (n >= 1000) return (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+      return fmtNum(n);
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.getElementById('panel-daw').classList.toggle('hidden', tab !== 'daw');
+        document.getElementById('panel-pert').classList.toggle('hidden', tab !== 'pert');
+        document.getElementById('panel-vit').classList.toggle('hidden', tab !== 'vit');
+      });
+    });
+
+    // -------- TAB 1: DAW --------
+    function parseLocalDate(str) {
+      if (!str) return null;
+      const parts = str.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function toDateInputValue(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function updateDaw() {
+      const age = document.getElementById('inp-age').value;
+      const prevDate = parseLocalDate(document.getElementById('inp-prev-date').value);
+      const currDate = parseLocalDate(document.getElementById('inp-curr-date').value);
+      const days = (prevDate && currDate) ? Math.round((currDate - prevDate) / 86400000) : NaN;
+      const prev = parseFloat(document.getElementById('inp-prev').value);
+      const curr = parseFloat(document.getElementById('inp-curr').value);
+      const target = DAW_TARGETS[age];
+
+      document.querySelectorAll('#tbl-daw tbody tr').forEach(tr => {
+        tr.classList.toggle('selected', tr.dataset.daw === age);
+      });
+
+      const box = document.getElementById('result-box');
+      const valEl = document.getElementById('res-val');
+      const subEl = document.getElementById('res-sub');
+      const chipEl = document.getElementById('res-status');
+      const noteEl = document.getElementById('note-preview');
+
+      if (!isFinite(days) || days <= 0 || !isFinite(prev) || !isFinite(curr)) {
+        box.className = 'result-box';
+        valEl.textContent = '— g/day';
+        subEl.textContent = (isFinite(days) && days <= 0) ? 'Current weight date must be after last weight date.' : 'Enter both dates and weights to calculate DAW.';
+        chipEl.textContent = 'Target: ' + target.min + '–' + target.max + ' g/d';
+        noteEl.textContent = '';
+        return;
+      }
+
+      const diffGrams = dawUnit === 'kg' ? (curr - prev) * 1000 : (curr - prev);
+      const daw = diffGrams / days;
+      const sign = diffGrams >= 0 ? '+' : '';
+      const dawStr = daw.toFixed(1);
+      const diffStr = Math.round(diffGrams);
+
+      valEl.textContent = dawStr + ' g/day';
+      subEl.textContent = 'Total change: ' + sign + diffStr + ' g over ' + days + ' days \u00b7 Target: ' + target.min + '–' + target.max + ' g/day';
+
+      let statusTxt = '';
+      if (daw < target.min) {
+        box.className = 'result-box status-low';
+        statusTxt = 'Below Target';
+      } else if (daw > target.max) {
+        box.className = 'result-box status-high';
+        statusTxt = 'Above Target';
+      } else {
+        box.className = 'result-box status-ok';
+        statusTxt = 'Within Target';
+      }
+      chipEl.textContent = statusTxt;
+      noteEl.textContent = 'DAW: ' + dawStr + ' g/day (' + sign + diffStr + ' g over ' + days + ' d; target ' + target.min + '–' + target.max + ' g/day for ' + target.label + ' — ' + statusTxt.toLowerCase() + ').';
+    }
+
+    document.querySelectorAll('.daw-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextUnit = btn.dataset.unit;
+        if (nextUnit === dawUnit) return;
+        const prevInp = document.getElementById('inp-prev');
+        const currInp = document.getElementById('inp-curr');
+        const pVal = parseFloat(prevInp.value);
+        const cVal = parseFloat(currInp.value);
+        if (isFinite(pVal)) prevInp.value = nextUnit === 'g' ? Math.round(pVal * 1000) : (pVal / 1000).toFixed(2);
+        if (isFinite(cVal)) currInp.value = nextUnit === 'g' ? Math.round(cVal * 1000) : (cVal / 1000).toFixed(2);
+        prevInp.step = nextUnit === 'g' ? '1' : '0.01';
+        currInp.step = nextUnit === 'g' ? '1' : '0.01';
+        dawUnit = nextUnit;
+        document.querySelectorAll('.daw-unit-btn').forEach(b => b.classList.toggle('active', b.dataset.unit === dawUnit));
+        document.querySelectorAll('.daw-unit-label').forEach(el => { el.textContent = dawUnit; });
+        updateDaw();
+      });
+    });
+
+    ['inp-age', 'inp-prev-date', 'inp-curr-date', 'inp-prev', 'inp-curr'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDaw);
+      document.getElementById(id).addEventListener('change', updateDaw);
+    });
+
+    document.querySelectorAll('#tbl-feeding tbody tr').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const wasSel = tr.classList.contains('selected');
+        document.querySelectorAll('#tbl-feeding tbody tr').forEach(r => r.classList.remove('selected'));
+        if (!wasSel) tr.classList.add('selected');
+      });
+    });
+
+    document.querySelectorAll('#tbl-daw tbody tr').forEach(tr => {
+      tr.addEventListener('click', () => {
+        document.getElementById('inp-age').value = tr.dataset.daw;
+        updateDaw();
+      });
+    });
+
+    document.getElementById('btn-clear-daw').addEventListener('click', () => {
+      document.getElementById('inp-prev').value = '';
+      document.getElementById('inp-curr').value = '';
+      document.getElementById('inp-prev-date').value = '';
+      document.getElementById('inp-curr-date').value = toDateInputValue(new Date());
+      updateDaw();
+    });
+
+    document.getElementById('btn-copy-daw').addEventListener('click', () => {
+      copyText(document.getElementById('note-preview').textContent, 'DAW note copied');
+    });
+
+    // -------- TAB 2: BMI & PERT --------
+    function updatePert() {
+      const ageGrp = document.getElementById('pert-age').value;
+      const wtRaw = parseFloat(document.getElementById('pert-wt').value);
+      const htRaw = parseFloat(document.getElementById('pert-ht').value);
+      const wtKg = isFinite(wtRaw) && wtRaw > 0 ? (pertWtUnit === 'kg' ? wtRaw : wtRaw * 0.45359237) : NaN;
+      const htCm = isFinite(htRaw) && htRaw > 0 ? (pertHtUnit === 'cm' ? htRaw : htRaw * 2.54) : NaN;
+
+      // BMI
+      const bmiValEl = document.getElementById('bmi-val');
+      const bmiNoteEl = document.getElementById('bmi-note');
+      let bmiStr = '';
+      if (isFinite(wtKg) && isFinite(htCm) && htCm > 0) {
+        const htM = htCm / 100;
+        const bmi = wtKg / (htM * htM);
+        bmiStr = bmi.toFixed(1) + ' kg/m\u00b2';
+        bmiValEl.textContent = bmiStr;
+      } else {
+        bmiValEl.textContent = '— kg/m\u00b2';
+      }
+      if (ageGrp === 'infant') {
+        bmiNoteEl.textContent = 'Note: For children <2 years, assess growth using weight-for-length percentile (WHO curves) rather than BMI.';
+        bmiNoteEl.classList.remove('hidden');
+      } else {
+        bmiNoteEl.classList.add('hidden');
+      }
+
+      // Labels for infant vs child/adult
+      const isInfant = ageGrp === 'infant';
+      document.getElementById('lbl-caps-meal').textContent = isInfant ? 'Capsules per Feed' : 'Capsules per Meal';
+      document.getElementById('lbl-meals-day').textContent = isInfant ? 'Feeds / Day' : 'Meals / Day';
+      document.getElementById('lbl-caps-snack').textContent = isInfant ? 'Capsules per Extra Feed' : 'Capsules per Snack';
+      document.getElementById('lbl-snacks-day').textContent = isInfant ? 'Extra Feeds / Day' : 'Snacks / Day';
+
+      // Build anthropometrics snippet for one-line note
+      const anthroParts = [];
+      if (isFinite(wtKg)) anthroParts.push('Wt ' + wtKg.toFixed(1) + ' kg');
+      if (isFinite(htCm)) anthroParts.push('Ht ' + htCm.toFixed(1) + ' cm');
+      if (bmiStr && !isInfant) anthroParts.push('BMI ' + bmiStr);
+      const anthroTxt = anthroParts.join(', ');
+
+      const noteEl = document.getElementById('pert-note-preview');
+
+      if (!isPI) {
+        noteEl.textContent = (anthroTxt ? anthroTxt + ' | ' : '') + 'Pancreatic sufficient (not on PERT).';
+        return;
+      }
+
+      const prodVal = document.getElementById('pert-product').value;
+      const [brand, strengthStr] = prodVal.split('|');
+      const isCustom = strengthStr === 'custom';
+      document.getElementById('custom-strength-wrap').classList.toggle('hidden', !isCustom);
+      const strength = isCustom ? parseFloat(document.getElementById('pert-custom-u').value) : parseFloat(strengthStr);
+
+      const capsMeal = parseFloat(document.getElementById('pert-caps-meal').value) || 0;
+      const capsSnack = parseFloat(document.getElementById('pert-caps-snack').value) || 0;
+      const mealsDay = parseFloat(document.getElementById('pert-meals-day').value) || 0;
+      const snacksDay = parseFloat(document.getElementById('pert-snacks-day').value) || 0;
+
+      const box = document.getElementById('pert-result-box');
+      const resKicker = document.getElementById('pert-res-kicker');
+      const resVal = document.getElementById('pert-res-val');
+      const resSub = document.getElementById('pert-res-sub');
+      const resStatus = document.getElementById('pert-res-status');
+      const alertEl = document.getElementById('pert-alert');
+
+      resKicker.textContent = isInfant ? 'Lipase Units / kg / Feed (feeds only)' : 'Lipase Units / kg / Meal (meals only — snacks excluded)';
+      document.getElementById('m-snack-lbl').textContent = isInfant ? 'Extra Feed Dose (separate)' : 'Snack Dose (separate)';
+
+      if (!isFinite(wtKg) || !isFinite(strength) || strength <= 0) {
+        box.className = 'result-box status-neutral';
+        resVal.textContent = '— U/kg/' + (isInfant ? 'feed' : 'meal');
+        resSub.textContent = 'Enter a valid weight and enzyme strength.';
+        resStatus.textContent = 'Awaiting input';
+        document.getElementById('m-snack-val').textContent = '—';
+        document.getElementById('m-snack-sub').textContent = '—';
+        document.getElementById('m-day-val').textContent = '—';
+        document.getElementById('m-day-sub').textContent = '—';
+        document.getElementById('m-guide-val').textContent = '—';
+        document.getElementById('m-guide-sub').textContent = '—';
+        alertEl.classList.add('hidden');
+        noteEl.textContent = anthroTxt;
+        return;
+      }
+
+      const unitsMeal = capsMeal * strength;
+      const unitsSnack = capsSnack * strength;
+      const unitsDay = (unitsMeal * mealsDay) + (unitsSnack * snacksDay);
+
+      const uKgMeal = unitsMeal / wtKg;
+      const uKgSnack = unitsSnack / wtKg;
+      const uKgDay = unitsDay / wtKg;
+
+      const unitWord = isInfant ? 'feed' : 'meal';
+      resVal.textContent = fmtNum(uKgMeal) + ' U/kg/' + unitWord;
+      resSub.textContent = fmtNum(unitsMeal) + ' units/' + unitWord + (isInfant
+        ? ' \u00b7 Typical infant: 2,000–4,000 U/120 mL (max 2,500 U/kg/feed)'
+        : ' \u00b7 Target: 500–2,500 U/kg/meal');
+
+      document.getElementById('m-snack-val').textContent = fmtNum(uKgSnack) + ' U/kg';
+      document.getElementById('m-snack-sub').textContent = isInfant
+        ? fmtNum(unitsSnack) + ' units/extra feed'
+        : fmtNum(unitsSnack) + ' units/snack (target 250–1,250)';
+
+      document.getElementById('m-day-val').textContent = fmtNum(uKgDay) + ' U/kg/d';
+      document.getElementById('m-day-sub').textContent = fmtNum(unitsDay) + ' units/day (max \u226410,000 U/kg/d)';
+
+      const lowGuide = 500 * wtKg;
+      const highGuide = 2500 * wtKg;
+      document.getElementById('m-guide-val').textContent = isInfant ? '2k–4k / 120 mL' : fmtK(lowGuide) + '–' + fmtK(highGuide);
+      document.getElementById('m-guide-sub').textContent = isInfant
+        ? 'max ' + fmtK(highGuide) + ' U/feed (2,500 U/kg)'
+        : 'units/meal (500–2,500 U/kg)';
+
+      alertEl.className = 'callout hidden';
+      if (uKgMeal > 6000) {
+        box.className = 'result-box status-danger';
+        resStatus.textContent = '>6,000 U/kg/meal';
+        alertEl.className = 'callout danger-note';
+        alertEl.innerHTML = '<strong>High-dose alert:</strong> Doses &gt;6,000 lipase units/kg/meal have been associated with <strong>fibrosing colonopathy</strong>. Evaluate immediately and consider titrating down.';
+        alertEl.classList.remove('hidden');
+      } else if (uKgMeal > 2500 || uKgDay > 10000) {
+        box.className = 'result-box status-warn';
+        resStatus.textContent = 'Above CFF Ceiling';
+        alertEl.className = 'callout warn-note';
+        const reasons = [];
+        if (uKgMeal > 2500) reasons.push(fmtNum(uKgMeal) + ' U/kg/' + unitWord + ' exceeds 2,500 U/kg/' + unitWord);
+        if (uKgDay > 10000) reasons.push(fmtNum(uKgDay) + ' U/kg/day exceeds 10,000 U/kg/day');
+        alertEl.innerHTML = '<strong>Warrants investigation:</strong> ' + reasons.join(' and ') + '. Check adherence, diet, acid suppression, or other GI causes before escalating.';
+        alertEl.classList.remove('hidden');
+      } else if (uKgMeal > 0 && uKgMeal < 500 && !isInfant) {
+        box.className = 'result-box status-low';
+        resStatus.textContent = 'Below 500 U/kg';
+      } else if (uKgMeal === 0) {
+        box.className = 'result-box status-neutral';
+        resStatus.textContent = 'No Meal Dose';
+      } else {
+        box.className = 'result-box status-ok';
+        resStatus.textContent = 'Within CFF Range';
+      }
+
+      const prodLabel = isCustom ? (fmtNum(strength) + ' U cap') : (brand + ' ' + fmtNum(strength));
+      const doseTxt = capsMeal + ' cap/' + unitWord + (capsSnack > 0 ? ', ' + capsSnack + ' cap/' + (isInfant ? 'extra feed' : 'snack') : '');
+      noteEl.textContent = (anthroTxt ? anthroTxt + ' | ' : '') + 'PERT: ' + prodLabel + ' (' + doseTxt + '; ' + fmtNum(uKgMeal) + ' U/kg/' + unitWord + ', ' + fmtNum(uKgDay) + ' U/kg/d).';
+    }
+
+    // Pancreatic status toggle
+    document.querySelectorAll('.status-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        isPI = btn.dataset.pi === 'pi';
+        document.querySelectorAll('.status-opt').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('pi-panel').classList.toggle('hidden', !isPI);
+        document.getElementById('ps-panel').classList.toggle('hidden', isPI);
+        updatePert();
+      });
+    });
+
+    // Weight unit toggle (kg <-> lb)
+    document.querySelectorAll('.wt-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.wt;
+        if (next === pertWtUnit) return;
+        const inp = document.getElementById('pert-wt');
+        const val = parseFloat(inp.value);
+        if (isFinite(val)) inp.value = next === 'lb' ? (val / 0.45359237).toFixed(1) : (val * 0.45359237).toFixed(1);
+        pertWtUnit = next;
+        document.querySelectorAll('.wt-unit-btn').forEach(b => b.classList.toggle('active', b.dataset.wt === pertWtUnit));
+        document.getElementById('pert-wt-label').textContent = pertWtUnit;
+        updatePert();
+      });
+    });
+
+    // Height unit toggle (cm <-> in)
+    document.querySelectorAll('.ht-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.ht;
+        if (next === pertHtUnit) return;
+        const inp = document.getElementById('pert-ht');
+        const val = parseFloat(inp.value);
+        if (isFinite(val)) inp.value = next === 'in' ? (val / 2.54).toFixed(1) : (val * 2.54).toFixed(1);
+        pertHtUnit = next;
+        document.querySelectorAll('.ht-unit-btn').forEach(b => b.classList.toggle('active', b.dataset.ht === pertHtUnit));
+        document.getElementById('pert-ht-label').textContent = pertHtUnit;
+        updatePert();
+      });
+    });
+
+    ['pert-age', 'pert-wt', 'pert-ht', 'pert-product', 'pert-custom-u', 'pert-caps-meal', 'pert-caps-snack', 'pert-meals-day', 'pert-snacks-day'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePert);
+      document.getElementById(id).addEventListener('change', updatePert);
+    });
+
+    document.getElementById('btn-clear-pert').addEventListener('click', () => {
+      document.getElementById('pert-wt').value = '';
+      document.getElementById('pert-ht').value = '';
+      document.getElementById('pert-caps-meal').value = '';
+      document.getElementById('pert-caps-snack').value = '';
+      updatePert();
+    });
+
+    document.getElementById('btn-copy-pert').addEventListener('click', () => {
+      copyText(document.getElementById('pert-note-preview').textContent, 'Growth/PERT note copied');
+    });
+
+    // -------- TAB 3: VITAMINS --------
+    const VIT_D_STEPS = {
+      infant: { start: '400–500 IU', inc: '800–1,000 IU', max: '2,000 IU', label: '<12 mo' },
+      child:  { start: '800–1,000 IU', inc: '1,600–3,000 IU', max: '4,000 IU', label: '12 mo–10 yrs' },
+      teen:   { start: '800–2,000 IU', inc: '1,600–6,000 IU', max: '10,000 IU', label: '>10 yrs/adult' }
+    };
+
+    function updateVitD() {
+      const age = document.getElementById('vit-age').value;
+      const val = parseFloat(document.getElementById('vit-d-val').value);
+      const step = VIT_D_STEPS[age];
+
+      document.getElementById('vit-d-start').textContent = step.start;
+      document.getElementById('vit-d-inc').textContent = step.inc;
+      document.getElementById('vit-d-max').textContent = step.max;
+
+      const box = document.getElementById('vit-d-box');
+      const statusVal = document.getElementById('vit-d-status-val');
+      const subEl = document.getElementById('vit-d-sub');
+      const chipEl = document.getElementById('vit-d-chip');
+      const noteEl = document.getElementById('vit-note-preview');
+
+      if (!isFinite(val) || val < 0) {
+        box.className = 'result-box status-neutral';
+        statusVal.textContent = '— ng/mL';
+        subEl.textContent = 'Enter a serum 25(OH)D level (CFF goal: ≥30 ng/mL / 75 nmol/L).';
+        chipEl.textContent = 'Awaiting input';
+        noteEl.textContent = '';
+        return;
+      }
+
+      let cls = 'status-ok', label = 'At Goal', chip = 'Sufficient', advice = 'Maintain current D3 dose; recheck annually (end of winter preferred).';
+      if (val < 20) {
+        cls = 'status-danger';
+        label = 'Deficient';
+        chip = 'Below Goal';
+        advice = 'Assess adherence & illness timing. Consider stepwise D3 increase (' + step.inc + ', up to max ' + step.max + '/d); recheck in 3 months.';
+      } else if (val < 30) {
+        cls = 'status-low';
+        label = 'Insufficient';
+        chip = 'Below Goal';
+        advice = 'Assess adherence. Consider stepwise D3 increase (' + step.inc + '); recheck 25(OH)D in 3 months.';
+      } else if (val > 100) {
+        cls = 'status-warn';
+        label = 'Elevated (>100)';
+        chip = 'Toxicity Risk';
+        advice = 'Risk of hypercalcemia/hypercalciuria. Review all vitamin D sources, reduce/hold excess D3, and consider checking calcium.';
+      } else if (val > 50) {
+        cls = 'status-high';
+        label = 'Sufficient (>50)';
+        chip = 'Above Optimal';
+        advice = 'Above typical 30–50 ng/mL optimal band (still ≤100 ng/mL ceiling). Continue monitoring annually.';
+      }
+
+      box.className = 'result-box ' + cls;
+      statusVal.textContent = val + ' ng/mL · ' + label;
+      subEl.textContent = 'CFF goal: ≥30 ng/mL (75 nmol/L). ' + advice;
+      chipEl.textContent = chip;
+      noteEl.textContent = '25(OH)D: ' + val + ' ng/mL (' + label.toLowerCase() + '; CFF goal ≥30 ng/mL for ' + step.label + '). ' + advice;
+    }
+
+    ['vit-age', 'vit-d-val'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateVitD);
+      document.getElementById(id).addEventListener('change', updateVitD);
+    });
+
+    document.getElementById('btn-copy-vit').addEventListener('click', () => {
+      copyText(document.getElementById('vit-note-preview').textContent, 'Vitamin D note copied');
+    });
+
+    (function initDawDates() {
+      const today = new Date();
+      const prev = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 14);
+      document.getElementById('inp-curr-date').value = toDateInputValue(today);
+      document.getElementById('inp-prev-date').value = toDateInputValue(prev);
+    })();
+    updateVitD();
+    updateDaw();
+    updatePert();
+  </script>
+</body>
+</html>
