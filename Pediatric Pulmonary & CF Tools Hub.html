@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CF Tools" />
+  <title>Pediatric Pulmonary &amp; CF Tools Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%230284c7'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%230f766e'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%237e22ce'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23b45309'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Crect x='36' y='36' width='48' height='48' rx='12' fill='%230284c7'/%3E%3Crect x='96' y='36' width='48' height='48' rx='12' fill='%230f766e'/%3E%3Crect x='36' y='96' width='48' height='48' rx='12' fill='%237e22ce'/%3E%3Crect x='96' y='96' width='48' height='48' rx='12' fill='%23b45309'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.45;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .sub {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid #0f172a;
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09);
+    }
+    .tile-amber { border-top-color: #b45309; }
+    .tile-teal { border-top-color: #0f766e; }
+    .tile-purple { border-top-color: #7e22ce; }
+    .tile-sky { border-top-color: #0284c7; }
+
+    .tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .tile-amber .icon-box { background: #b45309; }
+    .tile-teal .icon-box { background: #0f766e; }
+    .tile-purple .icon-box { background: #7e22ce; }
+    .tile-sky .icon-box { background: #0284c7; }
+
+    .arrow {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .tile h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .tile p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #475569;
+      flex: 1;
+    }
+    .tile-foot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="pill">100% Offline-Ready &bull; Zero PHI</div>
+      <h1>Pediatric Pulmonary &amp; CF Tools</h1>
+      <p class="sub">Single-file clinical reference apps for bedside review, family handouts, and mobile home-screen pinning.</p>
+    </header>
+
+    <section class="grid" aria-label="Clinical Tools">
+      <a class="tile tile-amber" href="./cf-reminders.html">
+        <div class="tile-head">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h2>CF Age-Based Reminders</h2>
+        <p>Interactive age checker, CFF screening timeline, labs, imaging, mental health, transition, and bedside cutoff cards.</p>
+        <div class="tile-foot">cf-reminders.html</div>
+      </a>
+
+      <a class="tile tile-teal" href="./cf-modulator-reference.html">
+        <div class="tile-head">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4.5v15m7.5-7.5h-15"></path>
+            </svg>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h2>CF Modulator Reference</h2>
+        <p>Alyftrek, Trikafta, Kalydeco, Symdeko, and Orkambi dosing, step-ups, Rx sigs, lab/eye monitoring, and family handout.</p>
+        <div class="tile-foot">cf-modulator-reference.html</div>
+      </a>
+
+      <a class="tile tile-purple" href="./infant_feeding_daw.html">
+        <div class="tile-head">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v8M8 12h8"></path>
+            </svg>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h2>CF Nutrition, Feeding &amp; PERT</h2>
+        <p>Date-based Feeding/DAW, Ht/Wt/BMI, PERT meal calculator (PS vs. PI), and fat-soluble vitamin / 25(OH)D checker.</p>
+        <div class="tile-foot">infant_feeding_daw.html</div>
+      </a>
+
+      <a class="tile tile-sky" href="https://johnbroyles.github.io/Asthma-Guide/">
+        <div class="tile-head">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v7m0 0l-4 4m4-4l4 4"></path>
+              <path d="M6 17a4 4 0 0 1 0-8m12 8a4 4 0 0 0 0-8"></path>
+            </svg>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h2>Asthma Guideline Comparator</h2>
+        <p>Side-by-side pediatric asthma step comparator across NAEPP 2020, GINA 2026, and ATS guidelines.</p>
+        <div class="tile-foot">Opens Asthma-Guide &nearr;</div>
+      </a>
+    </section>
+
+    <footer>
+      No patient data or PHI is entered, stored, or transmitted by these tools.<br />
+      Always confirm clinical decisions against current FDA labeling, CFF guidelines, and local center protocols.
+    </footer>
+  </main>
+</body>
+</html>
